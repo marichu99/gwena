@@ -1,0 +1,16 @@
+{
+  "app": { "title": "GWENA HMIS", "vendor": "by Trovana Hub" },
+  "nav": {
+    "registration": "Registration",
+    "eligibility": "Eligibility",
+    "visits": "Visits",
+    "consultation": "Consultation",
+    "orders": "Orders",
+    "pharmacy": "Pharmacy",
+    "billing": "Billing",
+    "claims": "Claims",
+    "reports": "Reports",
+    "hieStatus": "HIE status"
+  },
+  "common": { "language": "Language", "comingSoon": "Available in a later phase" }
+}
