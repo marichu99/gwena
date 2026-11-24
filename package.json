@@ -16,7 +16,10 @@
     "format:check": "prettier --check .",
     "mock:afyalink": "node tools/mock-afyalink/server.mjs",
     "infra:up": "docker compose up -d --wait",
-    "infra:down": "docker compose down"
+    "infra:down": "docker compose down",
+    "app:up": "docker compose --profile app up -d --build --wait",
+    "app:down": "docker compose --profile app down",
+    "app:logs": "docker compose --profile app logs -f api web"
   },
   "devDependencies": {
     "@types/node": "^22",

@@ -38,7 +38,18 @@ pnpm infra:up                                   # Postgres :55432, mock AfyaLink
 # Frontend
 pnpm install
 pnpm dev                                        # web on :5173, proxies /api to :8080
+pnpm --filter @gwena/web dev:sample             # same, with fictional sample patients
 ```
+
+### Run the built app locally (Docker only)
+
+```bash
+pnpm app:up      # builds and starts Postgres, mock AfyaLink, API and web; open http://localhost:8088
+pnpm app:logs    # follow API and web logs
+pnpm app:down    # stop (database data is kept in the pgdata volume)
+```
+
+Details in [docs/deployment-local.md](docs/deployment-local.md).
 
 Health probes: `GET /actuator/health/liveness`, `GET /actuator/health/readiness`. Every other endpoint is
 denied until staff authentication lands in Phase 2.

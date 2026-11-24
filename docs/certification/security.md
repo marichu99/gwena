@@ -68,6 +68,10 @@ Admins administer the system but do not get clinical data access by default.
   replaced, and free text is scanned for phone numbers, emails, ID-like digit runs and bearer tokens.
 - Request logs keep the path only; query strings (which may carry identifiers) are dropped. Request
   headers are never logged.
+- Every request gets a GWENA-generated UUID (`requestId`), which is logged unredacted for correlation and
+  returned in `X-Request-Id`. A caller's own `X-Request-Id` is never adopted: it is logged separately as
+  `clientRequestId` and redacted like any other value, so it can't be used to put an identifier into the
+  logs.
 - No `System.out` / `printStackTrace` in backend code (enforced in code review now, by a static check
   later). The web app has a `no-console` lint rule.
 - API error responses never include messages or stack traces (`server.error.include-*: never`).

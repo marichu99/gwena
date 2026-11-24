@@ -1,5 +1,7 @@
 name: gwena
-# Local development infrastructure only. Ports bind to localhost; credentials are dev-only.
+# Local use only. Ports bind to localhost; credentials are dev-only.
+#   pnpm infra:up   Postgres + mock AfyaLink, for running the API and web from source
+#   pnpm app:up     the above plus the built API and web containers (profile "app")
 # Production/on-prem deployment is documented separately (Phase 5).
 services:
   postgres:
@@ -21,6 +23,37 @@ services:
     command: ['node', 'server.mjs']
     volumes: ['./tools/mock-afyalink:/app:ro,z']
     ports: ['127.0.0.1:4010:4010']
+
+  api:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    image: gwena-api:local
+    environment:
+      # Default Spring profile, not "prod": the mock AfyaLink is plain HTTP, which prod refuses.
+      DB_URL: jdbc:postgresql://postgres:5432/gwena
+      DB_USER: gwena
+      DB_PASSWORD: gwena_dev_only
+      AFYALINK_BASE_URL: http://mock-afyalink:4010
+    depends_on:
+      postgres: { condition: service_healthy }
+      mock-afyalink: { condition: service_started }
+    # Not published: reached only through the web container's /api proxy.
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    image: gwena-web:local
+    ports: ['127.0.0.1:8088:8080']
+    depends_on:
+      api: { condition: service_healthy }
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ['no-new-privileges:true']
+    restart: unless-stopped
 
 volumes:
   pgdata:
