@@ -1,6 +1,7 @@
 package com.trovanahub.gwena.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -61,12 +62,19 @@ class ApiIntegrationTest {
                 .queryParam("nationalId", "12345678")
                 .header("Authorization", "Bearer secrettoken")
                 .header("X-Request-Id", "abc-123-def"))
-        .andExpect(header().string("X-Request-Id", "abc-123-def"));
+        .andExpect(header().string("X-Request-Id", matchesPattern("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")));
 
     assertThat(output.getOut())
         .contains("GET /api/x -> 403")
-        .contains("\"requestId\":\"abc-123-def\"")
+        .contains("\"clientRequestId\":\"abc-123-def\"")
+        .containsPattern("\"requestId\":\"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\"")
         .doesNotContain("12345678", "secrettoken", "nationalId");
+  }
+
+  @Test
+  void callerRequestIdCannotSmuggleAnIdentifierIntoLogs(CapturedOutput output) throws Exception {
+    mvc.perform(get("/api/y").header("X-Request-Id", "23456781"));
+    assertThat(output.getOut()).contains("GET /api/y -> 403").doesNotContain("23456781");
   }
 
   @Test

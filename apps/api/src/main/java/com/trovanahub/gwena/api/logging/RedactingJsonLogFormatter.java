@@ -5,7 +5,9 @@ import ch.qos.logback.classic.spi.IThrowableProxy;
 import ch.qos.logback.classic.spi.ThrowableProxyUtil;
 import com.trovanahub.gwena.common.Redactor;
 import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.regex.Pattern;
 import org.springframework.boot.json.JsonWriter;
 import org.springframework.boot.logging.structured.JsonWriterStructuredLogFormatter;
 
@@ -30,9 +32,22 @@ public class RedactingJsonLogFormatter extends JsonWriterStructuredLogFormatter<
             .withNewLineAtEnd());
   }
 
+  private static final Pattern UUID =
+      Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$");
+
   private static Map<String, Object> mdc(ILoggingEvent e) {
     Map<String, String> mdc = e.getMDCPropertyMap();
-    return mdc == null || mdc.isEmpty() ? Map.of() : Redactor.redactMap(mdc);
+    if (mdc == null || mdc.isEmpty()) {
+      return Map.of();
+    }
+    Map<String, Object> out = new LinkedHashMap<>(Redactor.redactMap(mdc));
+    // GWENA's own request id is a random UUID. The digit-run rule would otherwise mask UUIDs that
+    // start with 6+ digits and break log correlation. Anything that is not a UUID stays redacted.
+    String requestId = mdc.get(RequestLoggingFilter.MDC_KEY);
+    if (requestId != null && UUID.matcher(requestId).matches()) {
+      out.put(RequestLoggingFilter.MDC_KEY, requestId);
+    }
+    return out;
   }
 
   private static String error(ILoggingEvent e) {
