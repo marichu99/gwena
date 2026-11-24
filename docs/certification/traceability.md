@@ -9,6 +9,9 @@ code, tests and demo script. This table is the backbone of the certification dos
 Source: DHA HMIS–SHA Integration Guide (afyalink.dha.go.ke/hmis-sha-integration-guide). The exact
 version and section references are added once the guide is filed in `docs/dha/` (OQ-CERT-01).
 
+**DHA readiness questionnaire:** every AfyaConnect readiness question is mapped in
+[dha-readiness-questionnaire.md](dha-readiness-questionnaire.md). Rows marked "readiness Qnn" came from it.
+
 **Code references:** `module: Class` names a Java class, e.g. `hie-core: Retry` is
 `packages/hie-core/src/main/java/com/trovanahub/gwena/hie/Retry.java`. Modules: `common`, `hie-core`,
 `fhir-profiles`, `api` (= `apps/api`). Tests are the same name plus `Test`.
@@ -34,11 +37,11 @@ version and section references are added once the guide is filed in `docs/dha/` 
 
 ## Eligibility
 
-| ID     | Pri | Requirement                                                                                                   | Phase | Code | Tests | Demo | Status  | Open Qs              |
-| ------ | --- | ------------------------------------------------------------------------------------------------------------- | ----- | ---- | ----- | ---- | ------- | -------------------- |
-| ELG-01 | 🔴  | Eligibility search with clear results, reasons and suggested fixes when ineligible                            | 1     |      |       |      | Blocked | OQ-ELG-01, OQ-ELG-04 |
-| ELG-02 | 🔴  | SHA visit: verify eligibility, initialise visit, capture parameters, confirm creation                         | 1–2   |      |       |      | Blocked | OQ-ELG-02            |
-| ELG-03 | 🟠  | Scheme eligibility display: status, coverage periods, limits, waiting periods (SHIF, ECCIF, PCIF, POMF, ECDF) | 1–2   |      |       |      | Blocked | OQ-ELG-03            |
+| ID     | Pri | Requirement                                                                                                                | Phase | Code | Tests | Demo | Status  | Open Qs              |
+| ------ | --- | -------------------------------------------------------------------------------------------------------------------------- | ----- | ---- | ----- | ---- | ------- | -------------------- |
+| ELG-01 | 🔴  | Eligibility search with clear results, reasons and suggested fixes when ineligible                                         | 1     |      |       |      | Blocked | OQ-ELG-01, OQ-ELG-04 |
+| ELG-02 | 🔴  | SHA visit ("Start Claim Visit", readiness Q08): verify eligibility, initialise visit, capture parameters, confirm creation | 1–2   |      |       |      | Blocked | OQ-ELG-02            |
+| ELG-03 | 🟠  | Scheme eligibility display: status, coverage periods, limits, waiting periods (SHIF, ECCIF, PCIF, POMF, ECDF)              | 1–2   |      |       |      | Blocked | OQ-ELG-03            |
 
 ## Facility Registry
 
@@ -67,6 +70,12 @@ version and section references are added once the guide is filed in `docs/dha/` 
 | CLM-07 | 🟠  | SHA-payable amount vs patient co-pay; partial payments                                                                             | 3     |                                                                                                                                                |                                                                                |      | Blocked     | OQ-CLM-06                         |
 | CLM-08 | 🟠  | Assemble registries data into bundle from local cache                                                                              | 3     |                                                                                                                                                |                                                                                |      | Not started | —                                 |
 | CLM-09 | 🟠  | Validate, submit, store claim ID, show status                                                                                      | 3     | `hie-core: IdempotencyKeys`; `outbox_message` table                                                                                            | `IdempotencyKeysTest`                                                          |      | Foundation  | OQ-GEN-05                         |
+| CLM-10 | 🔴  | Preauth use cases: General, Surgical, Renal, Optical, Oncology, Imaging (readiness Q09)                                            | 3     |                                                                                                                                                |                                                                                |      | Blocked     | OQ-CLM-08                         |
+| CLM-11 | 🔴  | Preauth forms auto-populated from the clinician's captured clinical data; no manual re-entry by billing (readiness Q10)            | 3     |                                                                                                                                                |                                                                                |      | Not started | OQ-CLM-03                         |
+| CLM-12 | 🔴  | Elective preauth booking; link the approved preauth to the claim on the day of the visit (readiness Q11)                           | 3     |                                                                                                                                                |                                                                                |      | Blocked     | OQ-CLM-09                         |
+| CLM-13 | 🔴  | Care scenarios: Outpatient, Inpatient, ECCIF known patient, ECCIF unknown patient (readiness Q12)                                  | 2–3   |                                                                                                                                                |                                                                                |      | Blocked     | OQ-CLM-10                         |
+| CLM-14 | 🔴  | Required clinical documents attached automatically to preauths and claims (readiness Q15)                                          | 3     |                                                                                                                                                |                                                                                |      | Blocked     | OQ-CLM-11                         |
+| CLM-15 | 🟠  | Cancellation of claims and of preauths (readiness Q16)                                                                             | 3     |                                                                                                                                                |                                                                                |      | Blocked     | OQ-CLM-12                         |
 
 ## Advanced
 
