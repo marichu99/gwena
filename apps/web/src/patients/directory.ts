@@ -1,5 +1,5 @@
 import { normalizeIdentifier, type IdentifierKind } from './identifiers';
-import type { Patient, RegistrationDraft } from './patient';
+import type { Patient, RegistrationDraft, UnidentifiedDraft } from './patient';
 
 export type SearchQuery =
   | { readonly by: 'identifier'; readonly kind: IdentifierKind; readonly value: string }
@@ -19,6 +19,8 @@ export interface PatientDirectory {
   search(query: SearchQuery): Promise<SearchOutcome>;
   get(id: string): Promise<Patient | undefined>;
   register(draft: RegistrationDraft): Promise<RegisterOutcome>;
+  /** Creates a local record for an emergency arrival who can't be identified yet (CLM-13). */
+  registerUnidentified(draft: UnidentifiedDraft): Promise<RegisterOutcome>;
 }
 
 /**
@@ -32,6 +34,7 @@ export const notConnectedDirectory: PatientDirectory = {
   search: () => Promise.resolve({ status: 'not-connected' }),
   get: () => Promise.resolve(undefined),
   register: () => Promise.resolve({ status: 'not-connected' }),
+  registerUnidentified: () => Promise.resolve({ status: 'not-connected' }),
 };
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -41,6 +44,7 @@ const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCa
 export function sampleDirectory(seed: readonly Patient[], latencyMs = 350): PatientDirectory {
   const patients = [...seed];
   let next = patients.length + 1;
+  let unidentifiedCount = 1;
   return {
     sample: true,
     async search(query) {
@@ -80,6 +84,26 @@ export function sampleDirectory(seed: readonly Patient[], latencyMs = 350): Pati
         sex: draft.sex || 'unknown',
         birthDate: draft.birthDate,
         identifiers,
+      };
+      patients.push(patient);
+      return { status: 'ok', patient };
+    },
+    async registerUnidentified(draft) {
+      await delay(latencyMs);
+      const age = draft.approxAge.trim();
+      const day = new Date().toISOString().slice(0, 10).replaceAll('-', '');
+      const patient: Patient = {
+        id: `s${next++}`,
+        givenName: '',
+        familyName: '',
+        sex: draft.sex || 'unknown',
+        birthDate: '',
+        identifiers: {},
+        unidentified: {
+          reference: `U-${day}-${String(unidentifiedCount++).padStart(3, '0')}`,
+          approxAgeYears: age ? Number(age) : undefined,
+          description: draft.description.trim() || undefined,
+        },
       };
       patients.push(patient);
       return { status: 'ok', patient };

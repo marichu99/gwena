@@ -19,6 +19,37 @@ export interface Patient {
   /** ISO date, YYYY-MM-DD. */
   readonly birthDate: string;
   readonly identifiers: Partial<Record<IdentifierKind, string>>;
+  /**
+   * Set for an emergency arrival who can't be identified yet (CLM-13, ECCIF unknown patient). Names and
+   * birth date are then empty. Linking to a registry record later is OQ-CLM-10.
+   */
+  readonly unidentified?: UnidentifiedDetails;
+}
+
+export interface UnidentifiedDetails {
+  /** GWENA's own temporary reference, e.g. U-20261124-001. Not a registry identifier. */
+  readonly reference: string;
+  readonly approxAgeYears?: number;
+  readonly description?: string;
+}
+
+export interface UnidentifiedDraft {
+  sex: Sex | '';
+  approxAge: string;
+  description: string;
+}
+
+export type UnidentifiedError = 'sexRequired' | 'ageInvalid';
+
+/** Sex is required (choose "Unknown" if need be); an approximate age is optional but must be 0 to 120. */
+export function checkUnidentified(
+  draft: UnidentifiedDraft,
+): Partial<Record<'sex' | 'approxAge', UnidentifiedError>> {
+  const errors: Partial<Record<'sex' | 'approxAge', UnidentifiedError>> = {};
+  if (!draft.sex) errors.sex = 'sexRequired';
+  const age = draft.approxAge.trim();
+  if (age && !(/^\d{1,3}$/.test(age) && Number(age) <= 120)) errors.approxAge = 'ageInvalid';
+  return errors;
 }
 
 export interface RegistrationDraft {
@@ -102,3 +133,13 @@ export function ageOf(
 
 export const fullName = (p: Pick<Patient, 'givenName' | 'otherNames' | 'familyName'>): string =>
   [p.givenName, p.otherNames, p.familyName].filter(Boolean).join(' ');
+
+/** Age for display: from the birth date, or the estimate for an unidentified patient. */
+export function displayAge(
+  p: Patient,
+  today: string,
+): { unit: 'years' | 'months'; count: number } | undefined {
+  if (p.birthDate) return ageOf(p.birthDate, today);
+  const approx = p.unidentified?.approxAgeYears;
+  return approx === undefined ? undefined : { unit: 'years', count: approx };
+}

@@ -1,4 +1,4 @@
-import { List, MagnifyingGlass, Plugs, UserPlus } from '@phosphor-icons/react';
+import { List, MagnifyingGlass, Plugs, Siren, UserPlus } from '@phosphor-icons/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, setLanguage, type Language } from '../i18n';
@@ -7,16 +7,7 @@ import { useApp } from './context';
 import { href, navigate, type Route } from './router';
 import { isTyping, requestSearchFocus } from './search-focus';
 
-const LATER = [
-  'eligibility',
-  'visits',
-  'consultation',
-  'orders',
-  'pharmacy',
-  'billing',
-  'claims',
-  'reports',
-] as const;
+const LATER = ['consultation', 'orders', 'pharmacy', 'billing', 'claims', 'reports'] as const;
 const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', sw: 'Kiswahili' };
 
 export function Shell({ route, children }: { route: Route; children: ReactNode }) {
@@ -71,6 +62,12 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
               <a className="nav__link" href={href.register} aria-current={current('register')}>
                 <UserPlus aria-hidden />
                 {t('nav.register')}
+              </a>
+            </li>
+            <li>
+              <a className="nav__link" href={href.emergency} aria-current={current('emergency')}>
+                <Siren aria-hidden />
+                {t('nav.emergency')}
               </a>
             </li>
           </ul>

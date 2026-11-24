@@ -1,67 +1,91 @@
-import { useEffect, useState } from 'react';
+import { Play } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../app/context';
 import { href } from '../app/router';
+import { formatTime } from '../i18n';
 import { Notice } from '../ui/Notice';
+import { EligibilityPanel } from '../visits/EligibilityPanel';
+import { settingLabel } from '../visits/StartVisit';
 import { IDENTIFIER_KINDS, matchesFormat } from './identifiers';
-
-type Load = 'loading' | 'missing' | 'ready';
+import { RecordLoading, RecordNotFound } from './RecordNotFound';
+import { usePatientRecord } from './usePatientRecord';
 
 export function PatientSummary({ id }: { id: string }) {
-  const { t } = useTranslation();
-  const { directory, openPatient, setOpenPatient } = useApp();
-  const [load, setLoad] = useState<Load>(openPatient?.id === id ? 'ready' : 'loading');
+  const { t, i18n } = useTranslation();
+  const record = usePatientRecord(id);
+  const { visits } = useApp();
 
-  useEffect(() => {
-    if (openPatient?.id === id) return;
-    let live = true;
-    setLoad('loading');
-    directory.get(id).then(
-      (patient) => {
-        if (!live) return;
-        setOpenPatient(patient);
-        setLoad(patient ? 'ready' : 'missing');
-      },
-      () => live && setLoad('missing'),
-    );
-    return () => {
-      live = false;
-    };
-  }, [id, directory, openPatient?.id, setOpenPatient]);
+  if (record.state === 'loading') return <RecordLoading />;
+  if (record.state === 'missing') return <RecordNotFound />;
 
-  if (load === 'loading') {
-    return (
-      <p className="page__intro" role="status">
-        {t('patient.loading')}
-      </p>
-    );
-  }
-  if (load === 'missing' || !openPatient) {
-    return (
-      <Notice
-        tone="info"
-        title={t('patient.notFoundTitle')}
-        action={
-          <a className="btn btn--secondary" href={href.find}>
-            {t('nav.find')}
-          </a>
-        }
-      >
-        {t('patient.notFoundBody')}
-      </Notice>
-    );
-  }
-
-  const patient = openPatient;
+  const patient = record.patient;
+  const visit = visits[id];
   return (
     <div className="summary">
       <h1 className="page__title">{t('patient.summary')}</h1>
+
+      {patient.unidentified && (
+        <Notice tone="info" title={t('unidentified.title')}>
+          {t('unidentified.body')}
+        </Notice>
+      )}
+
+      <section className="summary__section" aria-labelledby="sum-visit">
+        <h2 className="section__title" id="sum-visit">
+          {t('visit.section')}
+        </h2>
+        {visit ? (
+          <dl className="facts">
+            <div className="facts__item">
+              <dt className="label">{t('visit.reference')}</dt>
+              <dd>
+                <span className="mono">{visit.reference}</span>
+                {visit.emergency && (
+                  <span className="chip chip--bad">{t('visit.emergencyChip')}</span>
+                )}
+              </dd>
+            </div>
+            <div className="facts__item">
+              <dt className="label">{t('visit.startedAt')}</dt>
+              <dd>
+                {settingLabel(t, visit.careSetting, false)},{' '}
+                {formatTime(visit.startedAt, i18n.language)}
+              </dd>
+            </div>
+          </dl>
+        ) : (
+          <div className="summary__row">
+            <p className="section__text">{t('visit.none')}</p>
+            {!patient.unidentified && (
+              <a className="btn btn--primary" href={href.startVisit(id)}>
+                <Play aria-hidden weight="fill" />
+                {t('visit.start')}
+              </a>
+            )}
+          </div>
+        )}
+      </section>
+
+      <section className="summary__section" aria-labelledby="sum-cover">
+        <h2 className="section__title" id="sum-cover">
+          {t('visit.eligibilityStep')}
+        </h2>
+        <EligibilityPanel patient={patient} />
+      </section>
 
       <section className="summary__section" aria-labelledby="sum-ids">
         <h2 className="section__title" id="sum-ids">
           {t('patient.identifiers')}
         </h2>
         <dl className="facts">
+          {patient.unidentified && (
+            <div className="facts__item">
+              <dt className="label">{t('unidentified.reference')}</dt>
+              <dd>
+                <span className="mono">{patient.unidentified.reference}</span>
+              </dd>
+            </div>
+          )}
           {IDENTIFIER_KINDS.map((kind) => {
             const value = patient.identifiers[kind];
             return (
@@ -83,23 +107,6 @@ export function PatientSummary({ id }: { id: string }) {
             );
           })}
         </dl>
-      </section>
-
-      <section className="summary__section" aria-labelledby="sum-cover">
-        <h2 className="section__title" id="sum-cover">
-          {t('patient.coverage')}
-        </h2>
-        <p className="section__text" id="sum-cover-text">
-          {t('patient.coverageBody')}
-        </p>
-        <button
-          type="button"
-          className="btn btn--secondary"
-          disabled
-          aria-describedby="sum-cover-text"
-        >
-          {t('patient.checkEligibility')}
-        </button>
       </section>
     </div>
   );

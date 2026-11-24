@@ -112,6 +112,11 @@ in. Everything else stays quiet.
   a new registration is never about the patient who was open.
 - PHI only in React state for the current screen. Never in `localStorage`, the URL query string or the
   console. Only the language choice is stored.
+- Cover never delays care. A visit can start without confirmed cover once staff confirm they told the
+  patient (GWENA's safeguard, OQ-ELG-06); emergencies skip that step, and an unidentified emergency
+  arrival gets a visit before any identity or eligibility check.
+- Eligibility reasons are shown exactly as the HIE returns them. GWENA adds only general next steps until
+  official guidance per reason exists (OQ-ELG-04).
 - Sample data (`pnpm dev:sample`) is fictional, always shows a "Sample data" banner, and never includes
   values in formats we haven't confirmed (for example, SHA numbers).
 
@@ -126,14 +131,20 @@ in. Everything else stays quiet.
 
 Captured from `pnpm --filter @gwena/web dev:sample`. All patients shown are fictional.
 
-| Screen                                                | Shows                                                     |
-| ----------------------------------------------------- | --------------------------------------------------------- |
-| [Find: results](screens/find-results.png)             | Name search, two matches, identifiers in mono             |
-| [Find: no match](screens/find-no-match-warning.png)   | IG format warning (does not block) and the empty state    |
-| [Patient summary](screens/patient-summary.png)        | The identity band and the not-connected eligibility state |
-| [Register: errors](screens/register-errors.png)       | Error summary, inline errors and an ID format warning     |
-| [Register: Kiswahili](screens/register-kiswahili.png) | The same form in Kiswahili                                |
-| [Tablet](screens/tablet-band.png)                     | 820px wide: menu button, band wraps, single column        |
+| Screen                                                        | Shows                                                     |
+| ------------------------------------------------------------- | --------------------------------------------------------- |
+| [Find: results](screens/find-results.png)                     | Name search, two matches, identifiers in mono             |
+| [Find: no match](screens/find-no-match-warning.png)           | IG format warning (does not block) and the empty state    |
+| [Patient summary](screens/patient-summary.png)                | The identity band and the not-connected eligibility state |
+| [Register: errors](screens/register-errors.png)               | Error summary, inline errors and an ID format warning     |
+| [Register: Kiswahili](screens/register-kiswahili.png)         | The same form in Kiswahili                                |
+| [Tablet](screens/tablet-band.png)                             | 820px wide: menu button, band wraps, single column        |
+| [Summary: eligible](screens/summary-eligible.png)             | Visit section, eligibility result with the scheme table   |
+| [Start visit: not eligible](screens/visit-not-eligible.png)   | Reasons, what to do, and the cover acknowledgement error  |
+| [Start visit: Kiswahili](screens/visit-waiting-kiswahili.png) | Waiting period, in Kiswahili                              |
+| [Visit started](screens/visit-started.png)                    | Confirmation with the visit number                        |
+| [Emergency arrival](screens/emergency-errors.png)             | Unidentified patient form with errors                     |
+| [Unidentified summary](screens/unidentified-summary.png)      | Temporary reference, emergency chip, no eligibility check |
 
 Checks on 2026-11-24: axe-core (WCAG 2.2 A/AA and best practice) reports no violations on find, results,
-summary, register with errors, Kiswahili and the tablet menu. `/` and the skip link were tested with the keyboard.
+summary, register with errors, Kiswahili and the tablet menu; and on eligibility, start visit (each state), emergency arrival and the unidentified summary. `/` and the skip link were tested with the keyboard.

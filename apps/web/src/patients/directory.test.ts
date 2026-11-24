@@ -48,3 +48,18 @@ describe('notConnectedDirectory', () => {
     expect(await notConnectedDirectory.register(emptyDraft())).toEqual({ status: 'not-connected' });
   });
 });
+
+describe('sampleDirectory unidentified arrivals', () => {
+  it('creates a record with a temporary reference and no identifiers', async () => {
+    const d = sampleDirectory(SAMPLE_PATIENTS, 0);
+    const r = await d.registerUnidentified({
+      sex: 'male',
+      approxAge: '40',
+      description: 'Brought in by ambulance',
+    });
+    expect(r.status === 'ok' && r.patient).toMatchObject({
+      identifiers: {},
+      unidentified: { reference: expect.stringMatching(/^U-\d{8}-001$/), approxAgeYears: 40 },
+    });
+  });
+});

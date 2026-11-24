@@ -41,4 +41,14 @@ export function formatDate(iso: string, lng: string): string {
   }).format(d);
 }
 
+/** Clock time for display, in the facility's local time. */
+export function formatTime(iso: string, lng: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return new Intl.DateTimeFormat(lng === 'sw' ? 'sw-KE' : 'en-KE', {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(d);
+}
+
 export default i18n;

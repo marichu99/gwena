@@ -1,9 +1,14 @@
-import { Info, Plugs, WarningCircle } from '@phosphor-icons/react';
+import { CheckCircle, Info, Plugs, WarningCircle } from '@phosphor-icons/react';
 import { forwardRef, type ReactNode } from 'react';
 
-type Tone = 'info' | 'attention' | 'problem';
+type Tone = 'info' | 'attention' | 'problem' | 'success';
 
-const ICONS = { info: Info, attention: Plugs, problem: WarningCircle } as const;
+const ICONS = {
+  info: Info,
+  attention: Plugs,
+  problem: WarningCircle,
+  success: CheckCircle,
+} as const;
 
 interface NoticeProps {
   readonly tone: Tone;
