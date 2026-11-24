@@ -11,42 +11,68 @@ Kenyan level 2–4 facilities. Trust-first and keyboard-first, built with plain 
 Dials: variance 3, motion 2, density 6. The taste skill's marketing-page rules (hero, imagery, bento grids)
 don't apply to product screens and are not used.
 
+## Theme source
+
+Since 2026-11-24 GWENA uses the visual language of Trovana Hub's **Aplaya** app (`~/personal/aplaya/frontend`):
+warm paper and ink with a terracotta accent, Fraunces headings, Space Grotesk text, IBM Plex Mono for
+codes, 2–4px corners, borders without shadows, and short ease-out motion. This was the product owner's
+choice, and it takes precedence over the design skills' general advice (for example, their caution about
+cream-and-terracotta palettes, Fraunces, and all-caps labels). GWENA's own constraints still apply on top
+of it: WCAG AA, keyboard-first entry, low-spec devices, Kiswahili.
+
 ## Tokens
 
-| Name         | Value                  | Use                                                                             |
-| ------------ | ---------------------- | ------------------------------------------------------------------------------- |
-| Ward         | `#F2F4F6`              | App canvas. Cool grey, so long shifts under fluorescent light don't feel yellow |
-| Chart        | `#FFFFFF`              | Panels, inputs, the identity band                                               |
-| Ink          | `#17212B`              | Body text (15.9:1 on Chart)                                                     |
-| Slate        | `#525E6B`              | Secondary text and hints (6.6:1 on Chart, 6.0:1 on Ward)                        |
-| Rule         | `#D3D9E0`              | Borders and dividers                                                            |
-| Register ink | `#1D4A8C`              | The one accent: primary buttons, focus ring, current nav item                   |
-| Verified     | `#22633A` on `#E6F1E9` | Status only: confirmed in a national registry                                   |
-| Attention    | `#77510A` on `#FAEFD5` | Status only: needs a check, e.g. an ID format warning                           |
-| Problem      | `#A3282A` on `#FBE7E7` | Status only: errors, blocked actions                                            |
+| Name            | Value                                  | Use                                              |
+| --------------- | -------------------------------------- | ------------------------------------------------ |
+| Paper           | `#F6F3EC`                              | App background                                   |
+| Card            | `#FBF9F4`                              | Panels, inputs, the identity band                |
+| Muted           | `#E7E2D6`                              | Hover and quiet fills                            |
+| Ink             | `#15181A`                              | Text (16.1:1 on paper) and primary buttons       |
+| Slate           | `#5C5750`                              | Secondary text (6.5:1 on paper, 6.8:1 on card)   |
+| Rule            | `#D9D3C3`                              | Decorative dividers only (1.4:1)                 |
+| Control edge    | `#8C8576`                              | Input and control borders (3.4:1+, WCAG 1.4.11)  |
+| Terracotta      | `#B5472B`                              | Accent: current nav item, errors (5.1:1 on card) |
+| Terracotta text | `#93371F` on `#F3E6DD`                 | Accent text on its tint (6.1:1)                  |
+| Success         | `#2F5D3A` on `#E5E7DC`                 | Status: confirmed (6.1:1)                        |
+| Warning         | `#7A5512` on `#F4ECD9`, edge `#B8862B` | Status: check this (5.7:1)                       |
 
-The accent is blue because green, amber and red are reserved for status, and staff read those three
-colours as status everywhere. An accent that shares a hue with a status would blur that.
+Where GWENA departs from Aplaya, and why:
+
+- **Input borders** use `#8C8576`, not Aplaya's `#D9D3C3` (1.4:1). An input's edge must reach 3:1 so staff
+  can see where to type.
+- **Warning text and icons** use `#7A5512`. Aplaya's `#B8862B` is 2.7:1 as text; it stays as the border colour.
+- **Accent text on the accent tint** (the current nav item) uses `#93371F`. Aplaya's `#B5472B` is 4.25:1 there.
+- **Errors share the terracotta**, as in Aplaya. Every error also carries an icon and words, so colour is
+  never the only signal. The identity band's edge is ink, not terracotta, so it never reads as an error.
 
 ## Type
 
-- **Atkinson Hyperlegible Next** for all UI text. It was designed by the Braille Institute so that easily
-  confused characters (`0`/`O`, `1`/`l`/`I`, `5`/`S`, `8`/`B`) look different. Front-desk staff read IDs
-  off cards and type them, so that matters more here than style.
-- **Atkinson Hyperlegible Mono** only for identifiers (national ID, CR ID, phone, SHA number), so digits
-  line up and can be compared character by character. It is not used for labels or metadata.
-- Self-hosted through `@fontsource`, Latin subset only, `font-display: swap`. No calls to a font CDN.
-- Bundle: React, the other libraries and GWENA ship as separate chunks, so a GWENA update re-downloads
-  about 10 kB gzipped, not the 106 kB total.
-- Scale (px): 13 meta · 14 dense rows · 16 body · 19 section heading · 24 page title. Weights 400 / 600 / 700.
-- Sentence case everywhere. No all-caps labels and no eyebrow labels above headings.
+- **Fraunces** (500, 600) for page and section headings, the patient's name in the band, and the GWENA wordmark.
+- **Space Grotesk** (400, 500, 600) for all other text. UI text is 14–15px, like Aplaya's.
+- **IBM Plex Mono** (400, 500) for identifiers, where its distinct `0`/`O` and `1`/`l`/`I` help staff
+  compare digits, and for small upper-case labels and badges, as Aplaya does.
+- Self-hosted through `@fontsource`, Latin subset only. Aplaya loads Google Fonts; GWENA does not call
+  any font CDN (facility networks, privacy, and the CSP allows only same-origin fonts).
+- Scale (px): 12 mono labels, 13 meta, 14 UI, 15 body, 18 section heading, 26 page title.
 
 ## Shape and space
 
-- Radius rule: controls (inputs, buttons) 6px; panels 10px; status chips fully rounded. Nothing else.
-- No drop shadows on panels. Borders only. A single soft shadow under the identity band, which sits above
-  scrolling content.
-- 4px spacing grid. Touch targets at least 44px tall, so tablets work.
+- Corners: controls 2px, panels 4px, as in Aplaya. No drop shadows.
+- 4px spacing grid. Controls are 40px tall (Aplaya's `h-10`) and 44px on touch screens (`pointer: coarse`).
+
+## Motion
+
+Aplaya's timings, implemented in CSS so no animation library ships (Aplaya uses framer-motion):
+
+| What                  | Motion                                      |
+| --------------------- | ------------------------------------------- |
+| A screen opening      | Fade in and rise 10px, 0.35s, ease-out      |
+| Search results        | Each row rises 6px over 0.25s, 60ms apart   |
+| Notices, band, errors | Drop in 8px from above, 0.3s                |
+| Searching             | Aplaya's 1.4s sweep across the loading rows |
+| Buttons               | Colour fades 0.15s; press scales to 0.98    |
+
+All of it is off under `prefers-reduced-motion`.
 
 ## Layout
 
@@ -84,22 +110,15 @@ in. Everything else stays quiet.
 - Keyboard: a visible focus ring everywhere, a skip link, and `/` to jump to patient search from any screen.
 - The identity band stays until the patient is closed, except on registration, which always closes it:
   a new registration is never about the patient who was open.
-- Motion only to show a change of state (the identity band appearing). Respects `prefers-reduced-motion`.
 - PHI only in React state for the current screen. Never in `localStorage`, the URL query string or the
   console. Only the language choice is stored.
 - Sample data (`pnpm dev:sample`) is fictional, always shows a "Sample data" banner, and never includes
   values in formats we haven't confirmed (for example, SHA numbers).
 
-## Review against generic defaults
+## History
 
-Before building, the plan was checked against the usual AI-generated looks:
-
-- The first palette idea was the existing green header (`#0b5d4b`). Green-for-health is the default
-  reach, and here it would clash with "verified" green. Changed to register-ink blue, for the reason above.
-- The first type idea was IBM Plex Sans plus Plex Mono for "data". A mono face for small labels is a
-  known tell. Changed to Atkinson Hyperlegible, chosen because of ID entry, with mono limited to identifiers.
-- Cards everywhere (the SaaS-card kit) was dropped for flat panels and dividers. The identity band is the
-  only raised surface.
+- First version (2026-11-24, morning): an independent system with register-ink blue, a dark sidebar and
+  Atkinson Hyperlegible. Replaced the same day by the Aplaya theme at the product owner's request.
 - Dark mode is deferred. This is a staff tool used in lit rooms, and a second theme doubles the contrast
   testing. Revisit if wards ask for it.
 

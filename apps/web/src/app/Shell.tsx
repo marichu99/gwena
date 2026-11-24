@@ -57,7 +57,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
           <span className="brand__vendor">{t('app.vendor')}</span>
         </p>
         <nav aria-label={t('shell.mainNav')} onClick={() => setMenuOpen(false)}>
-          <h2 className="nav__group" id="nav-patients">
+          <h2 className="nav__group label" id="nav-patients">
             {t('shell.patients')}
           </h2>
           <ul className="nav__list" aria-labelledby="nav-patients">
@@ -74,7 +74,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
               </a>
             </li>
           </ul>
-          <h2 className="nav__group" id="nav-later">
+          <h2 className="nav__group label" id="nav-later">
             {t('shell.later')}
           </h2>
           <ul className="nav__list nav__list--later" aria-labelledby="nav-later">

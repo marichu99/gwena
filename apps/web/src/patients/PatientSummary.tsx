@@ -66,7 +66,7 @@ export function PatientSummary({ id }: { id: string }) {
             const value = patient.identifiers[kind];
             return (
               <div key={kind} className="facts__item">
-                <dt>{t(`identifier.${kind}`)}</dt>
+                <dt className="label">{t(`identifier.${kind}`)}</dt>
                 <dd>
                   {value ? (
                     <>
