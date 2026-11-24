@@ -1,7 +1,20 @@
 {
-  "app": { "title": "GWENA HMIS", "vendor": "by Trovana Hub" },
+  "app": {
+    "title": "GWENA HMIS",
+    "vendor": "by Trovana Hub"
+  },
+  "shell": {
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "mainNav": "Main",
+    "patients": "Patients",
+    "later": "Later phases",
+    "hieNotConnected": "HIE not connected",
+    "sampleBanner": "Sample data. These are not real patients and nothing is sent to the HIE."
+  },
   "nav": {
-    "registration": "Registration",
+    "find": "Find a patient",
+    "register": "Register a patient",
     "eligibility": "Eligibility",
     "visits": "Visits",
     "consultation": "Consultation",
@@ -9,8 +22,113 @@
     "pharmacy": "Pharmacy",
     "billing": "Billing",
     "claims": "Claims",
-    "reports": "Reports",
-    "hieStatus": "HIE status"
+    "reports": "Reports"
   },
-  "common": { "language": "Language", "comingSoon": "Available in a later phase" }
+  "common": {
+    "language": "Language",
+    "optional": "(optional)",
+    "cancel": "Cancel"
+  },
+  "sex": {
+    "female": "Female",
+    "male": "Male",
+    "other": "Other",
+    "unknown": "Unknown"
+  },
+  "age": {
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months"
+  },
+  "identifier": {
+    "shaNumber": "SHA number",
+    "nationalId": "National ID",
+    "phone": "Phone number",
+    "householdNumber": "Household number"
+  },
+  "identifierHint": {
+    "shaNumber": "Starts with CR, for example CR1715234567890-1",
+    "nationalId": "8 digits",
+    "phone": "For example 0712 345 678 or +254 712 345 678",
+    "householdNumber": "Starts with HH, for example HH1715234500012-3"
+  },
+  "identifierWarning": {
+    "shaNumber": "This doesn't look like a SHA number: CR, 13 digits, a dash and a number. Check it with the patient.",
+    "nationalId": "National IDs have 8 digits. Check the number on the card.",
+    "phone": "Kenyan numbers have 9 digits after +254, or 10 digits starting with 0. Check the number.",
+    "householdNumber": "This doesn't look like a household number: HH, 13 digits, a dash and a number. Check it."
+  },
+  "find": {
+    "title": "Find a patient",
+    "intro": "Search the national Client Registry with an ID the patient has with them. Search before registering, so nobody gets a second record.",
+    "mode": "Search by",
+    "byId": "ID",
+    "byName": "Name and date of birth",
+    "idType": "ID type",
+    "name": "Name",
+    "nameHint": "Any part of the name",
+    "birthDate": "Date of birth",
+    "birthDateHint": "Narrows the results",
+    "submit": "Search",
+    "shortcut": "Press <kbd>/</kbd> to come back to search",
+    "valueRequired": "Enter an ID to search",
+    "nameRequired": "Enter a name to search",
+    "searching": "Searching the registry",
+    "notConnectedTitle": "Patient search isn't available yet",
+    "notConnectedBody": "This facility isn't connected to the national Client Registry, so nothing was searched. Ask your system administrator to finish the HIE setup.",
+    "noneTitle": "No patient found",
+    "noneBody": "Check the details with the patient and search again, or register them.",
+    "results_one": "1 patient found",
+    "results_other": "{{count}} patients found",
+    "resultsHint": "Confirm the name, sex and date of birth with the patient before you open a record."
+  },
+  "patient": {
+    "summary": "Patient summary",
+    "loading": "Opening record",
+    "notFoundTitle": "Record not found",
+    "notFoundBody": "This record isn't open any more. Search for the patient again.",
+    "identifiers": "Identifiers",
+    "notRecorded": "Not recorded",
+    "formatWarning": "Unexpected format",
+    "coverage": "Cover and eligibility",
+    "coverageBody": "Eligibility hasn't been checked. Checks start once this facility is connected to the HIE.",
+    "checkEligibility": "Check eligibility",
+    "born": "Born {{date}}",
+    "band": "Open patient",
+    "close": "Close patient"
+  },
+  "register": {
+    "title": "Register a patient",
+    "intro": "Search for the patient first. Registering someone who is already in the registry creates a duplicate record.",
+    "searchFirst": "Find a patient",
+    "name": "Name",
+    "givenName": "First name",
+    "otherNames": "Other names",
+    "familyName": "Family name",
+    "sexAndBirth": "Sex and date of birth",
+    "sex": "Sex",
+    "birthDate": "Date of birth",
+    "identifiers": "Identifiers",
+    "identifiersHint": "Enter at least one. Copy them from the patient's documents.",
+    "submit": "Register patient",
+    "saving": "Registering",
+    "errorSummary": "Fix these before registering",
+    "error": {
+      "givenName": "Enter the first name",
+      "familyName": "Enter the family name",
+      "sex": "Choose the patient's sex",
+      "birthDateRequired": "Enter the date of birth",
+      "birthDateInvalid": "Enter a real date",
+      "birthDateFuture": "Date of birth can't be in the future",
+      "identifiers": "Enter at least one identifier"
+    },
+    "notConnectedTitle": "Registration isn't available yet",
+    "notConnectedBody": "This facility isn't connected to the national Client Registry. Nothing was saved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This address doesn't match a page in GWENA.",
+    "back": "Go to patient search"
+  }
 }

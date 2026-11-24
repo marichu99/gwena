@@ -1,7 +1,20 @@
 {
-  "app": { "title": "GWENA HMIS", "vendor": "na Trovana Hub" },
+  "app": {
+    "title": "GWENA HMIS",
+    "vendor": "na Trovana Hub"
+  },
+  "shell": {
+    "skip": "Ruka hadi maudhui makuu",
+    "menu": "Menyu",
+    "mainNav": "Kuu",
+    "patients": "Wagonjwa",
+    "later": "Awamu zijazo",
+    "hieNotConnected": "HIE haijaunganishwa",
+    "sampleBanner": "Data ya mfano. Hawa si wagonjwa halisi na hakuna kinachotumwa kwa HIE."
+  },
   "nav": {
-    "registration": "Usajili",
+    "find": "Tafuta mgonjwa",
+    "register": "Sajili mgonjwa",
     "eligibility": "Ustahiki",
     "visits": "Ziara",
     "consultation": "Mashauriano",
@@ -9,8 +22,113 @@
     "pharmacy": "Famasia",
     "billing": "Malipo",
     "claims": "Madai",
-    "reports": "Ripoti",
-    "hieStatus": "Hali ya HIE"
+    "reports": "Ripoti"
   },
-  "common": { "language": "Lugha", "comingSoon": "Itapatikana katika awamu ijayo" }
+  "common": {
+    "language": "Lugha",
+    "optional": "(si lazima)",
+    "cancel": "Ghairi"
+  },
+  "sex": {
+    "female": "Mwanamke",
+    "male": "Mwanamume",
+    "other": "Nyingine",
+    "unknown": "Haijulikani"
+  },
+  "age": {
+    "years_one": "mwaka {{count}}",
+    "years_other": "miaka {{count}}",
+    "months_one": "mwezi {{count}}",
+    "months_other": "miezi {{count}}"
+  },
+  "identifier": {
+    "shaNumber": "Nambari ya SHA",
+    "nationalId": "Kitambulisho cha taifa",
+    "phone": "Nambari ya simu",
+    "householdNumber": "Nambari ya kaya"
+  },
+  "identifierHint": {
+    "shaNumber": "Huanza na CR, kwa mfano CR1715234567890-1",
+    "nationalId": "Tarakimu 8",
+    "phone": "Kwa mfano 0712 345 678 au +254 712 345 678",
+    "householdNumber": "Huanza na HH, kwa mfano HH1715234500012-3"
+  },
+  "identifierWarning": {
+    "shaNumber": "Hii haionekani kama nambari ya SHA: CR, tarakimu 13, kistari na nambari. Thibitisha na mgonjwa.",
+    "nationalId": "Kitambulisho cha taifa kina tarakimu 8. Angalia nambari kwenye kadi.",
+    "phone": "Nambari za Kenya zina tarakimu 9 baada ya +254, au tarakimu 10 zikianza na 0. Angalia nambari.",
+    "householdNumber": "Hii haionekani kama nambari ya kaya: HH, tarakimu 13, kistari na nambari. Iangalie."
+  },
+  "find": {
+    "title": "Tafuta mgonjwa",
+    "intro": "Tafuta kwenye Sajili ya Kitaifa ya Wateja kwa kitambulisho alicho nacho mgonjwa. Tafuta kabla ya kusajili, ili mtu asipate rekodi ya pili.",
+    "mode": "Tafuta kwa",
+    "byId": "Kitambulisho",
+    "byName": "Jina na tarehe ya kuzaliwa",
+    "idType": "Aina ya kitambulisho",
+    "name": "Jina",
+    "nameHint": "Sehemu yoyote ya jina",
+    "birthDate": "Tarehe ya kuzaliwa",
+    "birthDateHint": "Hupunguza matokeo",
+    "submit": "Tafuta",
+    "shortcut": "Bonyeza <kbd>/</kbd> kurudi kwenye utafutaji",
+    "valueRequired": "Weka kitambulisho ili kutafuta",
+    "nameRequired": "Weka jina ili kutafuta",
+    "searching": "Inatafuta kwenye sajili",
+    "notConnectedTitle": "Utafutaji wa wagonjwa haupatikani bado",
+    "notConnectedBody": "Kituo hiki hakijaunganishwa na Sajili ya Kitaifa ya Wateja, kwa hivyo hakuna kilichotafutwa. Muombe msimamizi wa mfumo akamilishe usanidi wa HIE.",
+    "noneTitle": "Hakuna mgonjwa aliyepatikana",
+    "noneBody": "Thibitisha maelezo na mgonjwa kisha utafute tena, au umsajili.",
+    "results_one": "Mgonjwa 1 amepatikana",
+    "results_other": "Wagonjwa {{count}} wamepatikana",
+    "resultsHint": "Thibitisha jina, jinsia na tarehe ya kuzaliwa na mgonjwa kabla ya kufungua rekodi."
+  },
+  "patient": {
+    "summary": "Muhtasari wa mgonjwa",
+    "loading": "Inafungua rekodi",
+    "notFoundTitle": "Rekodi haikupatikana",
+    "notFoundBody": "Rekodi hii haiko wazi tena. Mtafute mgonjwa tena.",
+    "identifiers": "Vitambulisho",
+    "notRecorded": "Haijarekodiwa",
+    "formatWarning": "Muundo usiotarajiwa",
+    "coverage": "Bima na ustahiki",
+    "coverageBody": "Ustahiki haujaangaliwa. Ukaguzi utaanza kituo hiki kikiunganishwa na HIE.",
+    "checkEligibility": "Angalia ustahiki",
+    "born": "Alizaliwa {{date}}",
+    "band": "Mgonjwa aliye wazi",
+    "close": "Funga mgonjwa"
+  },
+  "register": {
+    "title": "Sajili mgonjwa",
+    "intro": "Mtafute mgonjwa kwanza. Kumsajili mtu ambaye tayari yuko kwenye sajili huunda rekodi ya pili.",
+    "searchFirst": "Tafuta mgonjwa",
+    "name": "Jina",
+    "givenName": "Jina la kwanza",
+    "otherNames": "Majina mengine",
+    "familyName": "Jina la ukoo",
+    "sexAndBirth": "Jinsia na tarehe ya kuzaliwa",
+    "sex": "Jinsia",
+    "birthDate": "Tarehe ya kuzaliwa",
+    "identifiers": "Vitambulisho",
+    "identifiersHint": "Weka angalau kimoja. Vinakili kutoka kwenye hati za mgonjwa.",
+    "submit": "Sajili mgonjwa",
+    "saving": "Inasajili",
+    "errorSummary": "Rekebisha haya kabla ya kusajili",
+    "error": {
+      "givenName": "Weka jina la kwanza",
+      "familyName": "Weka jina la ukoo",
+      "sex": "Chagua jinsia ya mgonjwa",
+      "birthDateRequired": "Weka tarehe ya kuzaliwa",
+      "birthDateInvalid": "Weka tarehe halisi",
+      "birthDateFuture": "Tarehe ya kuzaliwa haiwezi kuwa ya baadaye",
+      "identifiers": "Weka angalau kitambulisho kimoja"
+    },
+    "notConnectedTitle": "Usajili haupatikani bado",
+    "notConnectedBody": "Kituo hiki hakijaunganishwa na Sajili ya Kitaifa ya Wateja. Hakuna kilichohifadhiwa."
+  },
+  "notFound": {
+    "title": "Ukurasa haukupatikana",
+    "body": "Anwani hii hailingani na ukurasa wowote katika GWENA.",
+    "back": "Nenda kwenye utafutaji wa wagonjwa"
+  }
 }

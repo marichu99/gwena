@@ -12,7 +12,7 @@ version and section references are added once the guide is filed in `docs/dha/` 
 **DHA readiness questionnaire:** every AfyaConnect readiness question is mapped in
 [dha-readiness-questionnaire.md](dha-readiness-questionnaire.md). Rows marked "readiness Qnn" came from it.
 
-**Code references:** `module: Class` names a Java class, e.g. `hie-core: Retry` is
+**Code references:** `web: path` is a file under `apps/web/src`. `module: Class` names a Java class, e.g. `hie-core: Retry` is
 `packages/hie-core/src/main/java/com/trovanahub/gwena/hie/Retry.java`. Modules: `common`, `hie-core`,
 `fhir-profiles`, `api` (= `apps/api`). Tests are the same name plus `Test`.
 
@@ -25,15 +25,15 @@ version and section references are added once the guide is filed in `docs/dha/` 
 
 ## Client Registry
 
-| ID    | Pri | Requirement                                                                                               | Phase | Code                                  | Tests | Demo | Status      | Open Qs            |
-| ----- | --- | --------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------- | ----- | ---- | ----------- | ------------------ |
-| CR-01 | 🔴  | Patient search by national ID, full name, DOB, phone and other identifiers; failed-search handling        | 1     |                                       |       |      | Blocked     | OQ-CR-01, OQ-CR-02 |
-| CR-02 | 🔴  | Patient data decryption with AfyaLink-issued keys: secure key storage, access control, audited decryption | 1     | `hie-core: port.PatientDataDecryptor` |       |      | Blocked     | OQ-CR-03..05       |
-| CR-03 | 🟠  | Registration with default PIN, PIN-change flow, AfyaYangu login guidance                                  | 1–2   |                                       |       |      | Blocked     | OQ-CR-06           |
-| CR-04 | 🟠  | Local storage of CR ID, ID number, names, DOB, gender, phone to avoid repeat calls                        | 1     |                                       |       |      | Not started | OQ-CR-10           |
-| CR-05 | 🟠  | Update patient (encrypted with patient PIN), conflict handling, change tracking                           | 1–2   |                                       |       |      | Blocked     | OQ-CR-07           |
-| CR-06 | 🟠  | Dependents (spouse, children) stored and shown, registered as next of kin, privacy controls               | 1–2   |                                       |       |      | Blocked     | OQ-CR-08           |
-| CR-07 | 🟢  | Consent capture and storage linked to patient record                                                      | 4     |                                       |       |      | Not started | OQ-CR-09           |
+| ID    | Pri | Requirement                                                                                               | Phase | Code                                                                                          | Tests                                   | Demo | Status      | Open Qs            |
+| ----- | --- | --------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------- | --------------------------------------- | ---- | ----------- | ------------------ |
+| CR-01 | 🔴  | Patient search by national ID, full name, DOB, phone and other identifiers; failed-search handling        | 1     | `web: patients/FindPatient, patients/identifiers` (UI and IG format rules; API not connected) | `web: identifiers.test, directory.test` |      | Blocked     | OQ-CR-01, OQ-CR-02 |
+| CR-02 | 🔴  | Patient data decryption with AfyaLink-issued keys: secure key storage, access control, audited decryption | 1     | `hie-core: port.PatientDataDecryptor`                                                         |                                         |      | Blocked     | OQ-CR-03..05       |
+| CR-03 | 🟠  | Registration with default PIN, PIN-change flow, AfyaYangu login guidance                                  | 1–2   | `web: patients/RegisterPatient, patients/patient` (form and validation; no PIN flow yet)      | `web: patient.test`                     |      | Blocked     | OQ-CR-06           |
+| CR-04 | 🟠  | Local storage of CR ID, ID number, names, DOB, gender, phone to avoid repeat calls                        | 1     |                                                                                               |                                         |      | Not started | OQ-CR-10           |
+| CR-05 | 🟠  | Update patient (encrypted with patient PIN), conflict handling, change tracking                           | 1–2   |                                                                                               |                                         |      | Blocked     | OQ-CR-07           |
+| CR-06 | 🟠  | Dependents (spouse, children) stored and shown, registered as next of kin, privacy controls               | 1–2   |                                                                                               |                                         |      | Blocked     | OQ-CR-08           |
+| CR-07 | 🟢  | Consent capture and storage linked to patient record                                                      | 4     |                                                                                               |                                         |      | Not started | OQ-CR-09           |
 
 ## Eligibility
 

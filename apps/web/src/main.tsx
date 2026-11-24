@@ -1,11 +1,35 @@
+import '@fontsource/atkinson-hyperlegible-next/latin-400.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-600.css';
+import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
+import '@fontsource/atkinson-hyperlegible-mono/latin-400.css';
+import { IconContext } from '@phosphor-icons/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './i18n';
-import './styles.css';
+import {
+  notConnectedDirectory,
+  sampleDirectory,
+  type PatientDirectory,
+} from './patients/directory';
+import './styles/tokens.css';
+import './styles/app.css';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+/** Sample patients only on the dev server, and only when asked for. Production builds never include them. */
+async function chooseDirectory(): Promise<PatientDirectory> {
+  if (import.meta.env.DEV && import.meta.env.VITE_SAMPLE_DATA === 'true') {
+    const { SAMPLE_PATIENTS } = await import('./patients/sample-patients');
+    return sampleDirectory(SAMPLE_PATIENTS);
+  }
+  return notConnectedDirectory;
+}
+
+void chooseDirectory().then((directory) => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <IconContext.Provider value={{ size: 20, weight: 'regular' }}>
+        <App directory={directory} />
+      </IconContext.Provider>
+    </StrictMode>,
+  );
+});
