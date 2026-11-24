@@ -1,60 +1,72 @@
 import type { EligibilityResult } from './care';
 
 /**
- * Fictional eligibility results for the sample patients (`pnpm dev:sample`). The reason texts are
- * invented for review and are not SHA wording; real reasons come from the HIE (OQ-ELG-01, OQ-ELG-04).
+ * Fictional eligibility results for the sample patients (`pnpm dev:sample`), in the shape AfyaLink
+ * returns. Every status, reason and suggested fix is invented, marked "Sample", and is not SHA wording.
  */
+const covered = (from: string, to: string) => ({ status: 'Sample: active', from, to });
+
 export const SAMPLE_ELIGIBILITY: Readonly<Record<string, EligibilityResult>> = {
   s1: {
-    eligible: true,
     checkedAt: '',
+    isAlive: true,
+    mustBlock: false,
+    statusDesc: 'Sample: member found',
     schemes: [
-      { scheme: 'SHIF', status: 'covered', from: '2026-07-01', to: '2027-06-30' },
-      { scheme: 'ECCIF', status: 'covered', from: '2026-07-01', to: '2027-06-30' },
-      { scheme: 'PCIF', status: 'covered', from: '2026-07-01', to: '2027-06-30' },
+      { name: 'SHIF', memberType: 'Principal', ...covered('2026-07-01', '2027-06-30') },
+      { name: 'ECCIF', memberType: 'Principal', ...covered('2026-07-01', '2027-06-30') },
     ],
-    reasons: [],
   },
   s2: {
-    eligible: true,
     checkedAt: '',
-    schemes: [
-      { scheme: 'SHIF', status: 'covered', from: '2026-01-01', to: '2026-12-31' },
-      { scheme: 'ECCIF', status: 'covered', from: '2026-01-01', to: '2026-12-31' },
-    ],
-    reasons: [],
+    isAlive: true,
+    mustBlock: false,
+    statusDesc: 'Sample: member found',
+    schemes: [{ name: 'SHIF', memberType: 'Dependant', ...covered('2026-01-01', '2026-12-31') }],
   },
   s3: {
-    eligible: false,
     checkedAt: '',
+    isAlive: true,
+    mustBlock: false,
+    statusDesc: 'Sample: member found',
     schemes: [
-      { scheme: 'SHIF', status: 'waiting', waitingUntil: '2026-12-15' },
-      { scheme: 'ECCIF', status: 'covered', from: '2026-11-01', to: '2027-10-31' },
+      {
+        name: 'SHIF',
+        status: 'Sample: waiting period',
+        from: '2026-12-15',
+        reason: 'Sample reason: the waiting period has not ended.',
+        possibleSolution: 'Sample: cover starts on 15 Dec 2026.',
+      },
+      { name: 'ECCIF', ...covered('2026-11-01', '2027-10-31') },
     ],
-    reasons: ['Sample reason: the waiting period for SHIF has not ended.'],
   },
   s4: {
-    eligible: false,
     checkedAt: '',
+    isAlive: true,
+    mustBlock: false,
+    statusDesc: 'Sample: member found',
     schemes: [
-      { scheme: 'SHIF', status: 'notCovered' },
-      { scheme: 'ECCIF', status: 'notCovered' },
+      {
+        name: 'SHIF',
+        status: 'Sample: inactive',
+        reason: 'Sample reason: contributions are not up to date.',
+        possibleSolution:
+          'Sample: the member should pay outstanding contributions, then check again.',
+      },
     ],
-    reasons: ['Sample reason: contributions are not up to date.'],
   },
   s5: {
-    eligible: true,
     checkedAt: '',
-    schemes: [{ scheme: 'SHIF', status: 'covered', from: '2026-03-30', to: '2027-03-29' }],
-    reasons: [],
+    isAlive: true,
+    mustBlock: false,
+    statusDesc: 'Sample: member found',
+    schemes: [{ name: 'SHIF', memberType: 'Dependant', ...covered('2026-04-01', '2027-03-31') }],
   },
   s6: {
-    eligible: true,
     checkedAt: '',
-    schemes: [
-      { scheme: 'SHIF', status: 'covered', from: '2026-07-01', to: '2027-06-30' },
-      { scheme: 'ECDF', status: 'covered', from: '2026-07-01', to: '2027-06-30' },
-    ],
-    reasons: [],
+    isAlive: false,
+    mustBlock: true,
+    statusDesc: 'Sample: member deceased',
+    schemes: [],
   },
 };

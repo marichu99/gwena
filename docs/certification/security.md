@@ -40,13 +40,30 @@ Exchange Component, e-Health Applications), and the Data Protection Act 2019.
 ## 4. Access control (SEC-04, SEC-05)
 
 - Roles: records officer, clinician, pharmacist, lab, cashier, claims officer, admin.
-- Phase 0 posture: deny by default. Only the health probes are reachable without authentication, and
-  no default user exists (`SecurityConfig`).
-- _To add:_ permission matrix (role × action), break-glass access procedure.
-- MFA (TOTP) is required for admin and for any remote/off-premises access.
-- Session timeout and lockout policy: _to define_.
+- Deny by default. Only the health probes and `/api/session` are reachable without signing in, and each
+  API area names the roles that may use it, from the matrix below (`SecurityConfig`). Admins get 403
+  on patient endpoints.
+- **Staff sign-in** (`SessionController`): username and password checked against `app_user` for the
+  configured tenant. Passwords are stored as bcrypt through Spring's `DelegatingPasswordEncoder` (the
+  `{id}` prefix lets the algorithm change without a data migration). Unknown user, wrong password and
+  disabled account get the same answer. Logs carry the user id only, never the username or password.
+- **Session:** server-side session behind the `GWENA_SESSION` cookie (HttpOnly, SameSite=Strict, Secure
+  in production, enforced by `ProductionGuards`). The session id changes on sign-in. Idle timeout is
+  30 minutes (OQ-OPS-03). Sign-out invalidates the session.
+- **CSRF:** double-submit cookie (`XSRF-TOKEN`, SameSite=Strict) copied by the web app into
+  `X-XSRF-TOKEN`; a new token on sign-in and sign-out. Every state-changing request needs it, sign-in
+  included.
+- **Browser:** patient data lives only in React state inside the signed-in tree. Signing out or a session
+  ending unmounts it. Registry ids never go in the URL: patients are opened under an opaque local key.
+- **Tenant and facility:** an on-prem install serves one tenant (`gwena.tenancy.tenant-id`). The facility
+  sent to AfyaLink (`X-Facility-Id`) is the tenant's facility from the `facility` table. TODO(saas):
+  per-request tenant resolution; choosing among several facilities.
+- **Development accounts** (`DevSeed`) exist only when `gwena.dev-seed.password` is set; production
+  refuses to start with it.
+- _To add:_ lockout after repeated failures (OQ-OPS-03), MFA (TOTP) for admin and remote access
+  (SEC-05), break-glass access procedure, admin screens for user management.
 
-### Permission matrix (draft, to be completed in Phase 2)
+### Permission matrix (draft; enforced so far for patient search and eligibility)
 
 | Capability                 | Records | Clinician  | Pharmacist | Lab         | Cashier  | Claims       | Admin |
 | -------------------------- | ------- | ---------- | ---------- | ----------- | -------- | ------------ | ----- |

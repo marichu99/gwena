@@ -773,8 +773,14 @@ kbd {
   gap: var(--s3);
 }
 
-.search__row--name {
-  grid-template-columns: minmax(0, 24rem) minmax(0, 13rem) auto;
+.search__row--typed {
+  grid-template-columns: minmax(0, 16rem) minmax(0, 24rem) auto;
+}
+
+/* Native select: keyboard type-ahead and the platform picker on tablets. */
+.select {
+  cursor: pointer;
+  padding-right: var(--s6, 2rem);
 }
 
 /* Line the button up with the input, below the label and hint. */
@@ -1249,6 +1255,27 @@ kbd {
   padding: var(--s4) var(--s5) 0;
 }
 
+.cover__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.cover__member {
+  display: block;
+  color: var(--slate);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+}
+
+.cover__empty {
+  padding: var(--s4) var(--s5);
+}
+
+.cover__term {
+  font-weight: 600;
+}
+
 .cover__why {
   display: flex;
   flex-direction: column;
@@ -1398,7 +1425,7 @@ kbd {
   }
 
   .search__row,
-  .search__row--name,
+  .search__row--typed,
   .result,
   .form__row,
   .form__row--names,
@@ -1430,4 +1457,71 @@ kbd {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Top bar: the facility this session acts for, and sign-out. */
+.topbar__facility {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--slate);
+  font-size: var(--fs-meta);
+}
+
+.topbar__facility .mono {
+  font-size: var(--fs-label);
+}
+
+.topbar__signout {
+  gap: var(--s1);
+}
+
+/* Sign-in: one card on paper, the wordmark above. */
+.signin {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--s5);
+  background: var(--paper);
+}
+
+.signin__card {
+  width: min(100%, 24rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s6, 2rem) var(--s5);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-panel);
+  background: var(--card);
+  animation: rise 0.35s ease-out both;
+}
+
+.signin__card .brand {
+  padding: 0;
+  margin: 0 0 var(--s2);
+}
+
+.signin__card .page__title,
+.signin__card .page__intro {
+  margin: 0;
+}
+
+.signin__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.signin__form .btn {
+  justify-content: center;
+}
+
+.signin__lang {
+  align-self: flex-start;
+}
+
+.signin__loading {
+  padding: var(--s6, 2rem);
+  color: var(--slate);
 }

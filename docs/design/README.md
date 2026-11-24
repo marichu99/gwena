@@ -103,6 +103,16 @@ in. Everything else stays quiet.
 - Label, then hint, then input, then error or warning, all linked with `aria-describedby`, so the hint
   is read before typing. No placeholder-as-label. Patient fields set `autocomplete="off"` and
   `spellcheck="false"`, so browsers don't keep the values or send them to cloud spellcheckers.
+- Patient search is by **one DHA identifier** (the seven Client Registry ID types, in a native select),
+  because the registry API has no name or date-of-birth search (OQ-CR-01). A native select keeps
+  type-ahead and the platform picker on tablets.
+- Registry results are shown **as returned**. Gender, dates and identifier types are mapped only when
+  GWENA can read them, otherwise "Unknown" or left out, never guessed.
+- Eligibility shows AfyaLink's own status, reasons and suggested fixes, without GWENA colouring them
+  as good or bad, until the status values are published (OQ-ELG-01). A patient the registry records
+  as deceased gets a problem notice, and no visit can be started (DHA rule).
+- Staff sign in before anything else. Signing out, or the session ending, drops every patient from
+  memory and returns to sign-in with a short explanation.
 - Kenya Core IG format rules (national ID, phone, CR ID, household number) show as **warnings**, because
   the IG itself treats them as warnings. Only real errors (missing required data, a birth date in the
   future) block saving.
@@ -129,11 +139,19 @@ in. Everything else stays quiet.
 
 ## Screens (sample data)
 
-Captured from `pnpm --filter @gwena/web dev:sample`. All patients shown are fictional.
+Captured from `pnpm --filter @gwena/web dev:sample`, or against the API with the local mock, which serves
+DHA's published examples (placeholder values such as `first_name`). All patients shown are fictional.
 
 | Screen                                                        | Shows                                                     |
 | ------------------------------------------------------------- | --------------------------------------------------------- |
-| [Find: results](screens/find-results.png)                     | Name search, two matches, identifiers in mono             |
+| [Sign in](screens/signin.png)                                 | Staff sign-in                                             |
+| [Sign-in refused](screens/signin-refused.png)                 | One message for any wrong username or password            |
+| [Session ended](screens/signin-expired.png)                   | Back to sign-in after the session ends                    |
+| [Find: DHA ID types](screens/find-id-types.png)               | ID type select and number, facility in the top bar        |
+| [Find: registry result](screens/find-registry-result.png)     | DHA's example patient through GWENA's API and the mock    |
+| [Summary: AfyaLink result](screens/summary-afyalink.png)      | DHA's example eligibility response, shown as sent         |
+| [Summary: deceased](screens/summary-deceased.png)             | Deceased block (sample data), no visit can be started     |
+| [Find: results](screens/find-results.png)                     | Earlier name search (removed in step 2a)                  |
 | [Find: no match](screens/find-no-match-warning.png)           | IG format warning (does not block) and the empty state    |
 | [Patient summary](screens/patient-summary.png)                | The identity band and the not-connected eligibility state |
 | [Register: errors](screens/register-errors.png)               | Error summary, inline errors and an ID format warning     |
@@ -146,5 +164,9 @@ Captured from `pnpm --filter @gwena/web dev:sample`. All patients shown are fict
 | [Emergency arrival](screens/emergency-errors.png)             | Unidentified patient form with errors                     |
 | [Unidentified summary](screens/unidentified-summary.png)      | Temporary reference, emergency chip, no eligibility check |
 
-Checks on 2026-11-24: axe-core (WCAG 2.2 A/AA and best practice) reports no violations on find, results,
+Checks on 2026-11-24 (step 2a): axe-core reports no violations on sign-in (empty, refused, session
+ended), find with DHA ID types, the registry result, the AfyaLink eligibility result, the deceased block,
+Kiswahili, and the tablet layout.
+
+Earlier checks on 2026-11-24: axe-core (WCAG 2.2 A/AA and best practice) reports no violations on find, results,
 summary, register with errors, Kiswahili and the tablet menu; and on eligibility, start visit (each state), emergency arrival and the unidentified summary. `/` and the skip link were tested with the keyboard.

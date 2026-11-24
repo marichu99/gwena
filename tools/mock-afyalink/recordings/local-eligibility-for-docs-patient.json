@@ -1,0 +1,63 @@
+{
+  "source": "GWENA local composition, not from DHA: the response body of docs-patients-eligibility.json, matched to the id of the example patient in docs-patients-by-national-id.json (\"id\"), so the search-then-eligibility flow can run locally.",
+  "request": {
+    "method": "GET",
+    "path": "/patients/eligibility",
+    "query": {
+      "identification_number": "id",
+      "identification_type": "ClientRegistry ID"
+    },
+    "headers": {
+      "x-facility-id-type": "fr-code"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "age": 0,
+      "dateOfBirth": "dateOfBirth",
+      "facilityBiometricsEnforced": true,
+      "fullName": "fullName",
+      "gender": "gender",
+      "isAlive": true,
+      "memberCrNumber": "memberCrNumber",
+      "requestIdNumber": "requestIdNumber",
+      "requestIdType": 0,
+      "schemes": [
+        {
+          "coverage": {
+            "endDate": "endDate",
+            "message": "message",
+            "possibleSolution": "possibleSolution",
+            "reason": "reason",
+            "startDate": "startDate",
+            "status": "status"
+          },
+          "memberType": "memberType",
+          "policy": {
+            "endDate": "endDate",
+            "number": "number",
+            "startDate": "startDate"
+          },
+          "principalContributor": {
+            "crNumber": "crNumber",
+            "employerDetails": {
+              "jobGroup": "jobGroup",
+              "name": "name"
+            },
+            "employmentType": "employmentType",
+            "idNumber": "idNumber",
+            "idType": "idType",
+            "name": "name",
+            "relationship": "relationship"
+          },
+          "schemeId": 0,
+          "schemeName": "schemeName"
+        }
+      ],
+      "statusCode": "statusCode",
+      "statusDesc": "statusDesc",
+      "whitelistedForOTP": false
+    }
+  }
+}

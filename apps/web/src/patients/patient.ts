@@ -24,6 +24,10 @@ export interface Patient {
    * birth date are then empty. Linking to a registry record later is OQ-CLM-10.
    */
   readonly unidentified?: UnidentifiedDetails;
+  /** The Client Registry id, when the patient came from the registry. Used for eligibility. */
+  readonly crId?: string;
+  /** Identifiers exactly as the registry returned them ({@code type} is DHA's wording). */
+  readonly registryIds?: readonly { readonly type: string; readonly value: string }[];
 }
 
 export interface UnidentifiedDetails {
@@ -133,6 +137,21 @@ export function ageOf(
 
 export const fullName = (p: Pick<Patient, 'givenName' | 'otherNames' | 'familyName'>): string =>
   [p.givenName, p.otherNames, p.familyName].filter(Boolean).join(' ');
+
+/** Sex from the registry's text. TODO(DHA-SPEC): the registry's gender values are not published (OQ-CR-01). */
+export function sexFromRegistry(gender: string | undefined): Sex {
+  const g = gender?.trim().toLowerCase();
+  if (g === 'male' || g === 'm') return 'male';
+  if (g === 'female' || g === 'f') return 'female';
+  if (g === 'other') return 'other';
+  return 'unknown';
+}
+
+/** A YYYY-MM-DD date from the start of a registry value, or '' when it isn't one. */
+export function isoDateFrom(value: string | undefined): string {
+  const head = value?.trim().slice(0, 10) ?? '';
+  return parseIsoDate(head) ? head : '';
+}
 
 /** Age for display: from the birth date, or the estimate for an unidentified patient. */
 export function displayAge(

@@ -6,6 +6,8 @@ spring:
     password: ${DB_PASSWORD:gwena_dev_only}
 
 gwena:
+  tenancy:
+    tenant-id: ${GWENA_TENANT_ID:00000000-0000-4000-8000-000000000001} # DevSeed.TENANT
   afyalink:
     base-url: ${AFYALINK_BASE_URL:http://localhost:4010}
     client:

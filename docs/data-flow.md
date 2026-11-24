@@ -15,11 +15,12 @@ sequenceDiagram
   participant DB as GWENA DB (PHI encrypted)
   participant A as AfyaLink / HIE
 
-  RO->>G: Search patient (ID / name / DOB / phone)
+  RO->>G: Sign in (session cookie)
+  RO->>G: Search patient (one DHA ID type + number)
   G->>A: Client Registry search
   A-->>G: Result (encrypted patient data)
   G->>G: Decrypt with AfyaLink-issued key (audited)
-  G->>DB: Cache CR ID + demographics (encrypted)
+  Note over G,DB: Not cached yet (CR-04): results go straight to the screen
   RO->>G: Check eligibility
   G->>A: Eligibility check
   A-->>G: Scheme status, limits, waiting periods

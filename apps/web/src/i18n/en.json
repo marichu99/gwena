@@ -10,7 +10,10 @@
     "patients": "Patients",
     "later": "Later phases",
     "hieNotConnected": "HIE not connected",
-    "sampleBanner": "Sample data. These are not real patients and nothing is sent to the HIE."
+    "sampleBanner": "Sample data. These are not real patients and nothing is sent to the HIE.",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {{name}}",
+    "noFacility": "No facility is linked to this account, so registry searches will fail. Tell your system administrator."
   },
   "nav": {
     "find": "Find a patient",
@@ -61,18 +64,10 @@
   "find": {
     "title": "Find a patient",
     "intro": "Search the national Client Registry with an ID the patient has with them. Search before registering, so nobody gets a second record.",
-    "mode": "Search by",
-    "byId": "ID",
-    "byName": "Name and date of birth",
     "idType": "ID type",
-    "name": "Name",
-    "nameHint": "Any part of the name",
-    "birthDate": "Date of birth",
-    "birthDateHint": "Narrows the results",
     "submit": "Search",
     "shortcut": "Press <kbd>/</kbd> to come back to search",
     "valueRequired": "Enter an ID to search",
-    "nameRequired": "Enter a name to search",
     "searching": "Searching the registry",
     "notConnectedTitle": "Patient search isn't available yet",
     "notConnectedBody": "This facility isn't connected to the national Client Registry, so nothing was searched. Ask your system administrator to finish the HIE setup.",
@@ -80,7 +75,10 @@
     "noneBody": "Check the details with the patient and search again, or register them.",
     "results_one": "1 patient found",
     "results_other": "{{count}} patients found",
-    "resultsHint": "Confirm the name, sex and date of birth with the patient before you open a record."
+    "resultsHint": "Confirm the name, sex and date of birth with the patient before you open a record.",
+    "idTypeHint": "Client Registry ID is preferred",
+    "number": "{{type}} number",
+    "numberHint": "Type it exactly as it appears on the document."
   },
   "patient": {
     "summary": "Patient summary",
@@ -138,25 +136,24 @@
     "check": "Check eligibility",
     "checkAgain": "Check again",
     "checking": "Checking SHA cover",
-    "eligible": "Eligible",
-    "notEligible": "Not eligible",
     "checkedAt": "Checked at {{time}}",
     "scheme": "Scheme",
     "status": "Status",
     "period": "Cover period",
     "periodRange": "{{from}} to {{to}}",
-    "waitingUntil": "Until {{date}}",
     "noPeriod": "Not given",
     "noSchemes": "No scheme cover was returned.",
-    "reasons": "Why",
-    "nextTitle": "What to do",
-    "nextSteps": "Confirm the patient's ID and check again. If the patient believes they should be covered, they need to take it up with SHA.",
     "notConnectedTitle": "Eligibility checks aren't available yet",
     "notConnectedBody": "This facility isn't connected to the HIE, so cover could not be checked.",
-    "failedTitle": "The check didn't complete",
-    "failedBody": "Try again. If it keeps failing, tell your system administrator.",
     "unidentifiedBody": "Eligibility can't be checked until the patient is identified. GWENA never holds back emergency care for an eligibility check.",
-    "intro": "Checks the patient's SHA cover with the HIE."
+    "intro": "Checks the patient's SHA cover with the HIE.",
+    "received": "Result received",
+    "why": "Why:",
+    "whatToDo": "What to do:",
+    "periodFrom": "From {{date}}",
+    "periodTo": "Until {{date}}",
+    "deceasedTitle": "The registry records this patient as deceased",
+    "deceasedBody": "SHA transactions can't go ahead for this record. Confirm the patient's identity and the ID that was searched. If the record is wrong, the patient or their family must have it corrected with the registry."
   },
   "visit": {
     "title": "Start a visit",
@@ -211,5 +208,58 @@
     "title": "Identity not confirmed",
     "body": "This is a temporary record for an emergency arrival. Linking it to the patient's registry record isn't available yet.",
     "approxAge": "About {{count}} years"
+  },
+  "registryId": {
+    "NATIONAL_ID": "National ID",
+    "CLIENT_REGISTRY_ID": "Client Registry ID",
+    "BIRTH_CERTIFICATE": "Birth certificate",
+    "BIRTH_NOTIFICATION": "Birth notification",
+    "ALIEN_ID": "Alien ID",
+    "REFUGEE_ID": "Refugee ID",
+    "MANDATE_NUMBER": "Mandate number"
+  },
+  "errors": {
+    "HIE_UNAVAILABLE": {
+      "title": "The HIE isn't responding",
+      "body": "Nothing was changed. Try again in a minute. If it keeps happening, tell your system administrator."
+    },
+    "HIE_AUTH": {
+      "title": "GWENA couldn't sign in to the HIE",
+      "body": "This facility's HIE credentials were refused. Tell your system administrator."
+    },
+    "HIE_REJECTED": {
+      "title": "The HIE refused the request",
+      "body": "Check the ID type and number with the patient, then try again."
+    },
+    "NO_FACILITY": {
+      "title": "No facility is set for your account",
+      "body": "Your system administrator needs to link this installation to a facility before you can search."
+    },
+    "NETWORK": {
+      "title": "GWENA isn't reachable",
+      "body": "Check this computer's network connection, then try again."
+    },
+    "GENERIC": {
+      "title": "Something went wrong",
+      "body": "Try again. If it keeps failing, tell your system administrator."
+    },
+    "FORBIDDEN": {
+      "title": "Your account can't do this",
+      "body": "Your role doesn't include this task. If you need it, ask your system administrator."
+    }
+  },
+  "signIn": {
+    "title": "Sign in",
+    "intro": "Use the account your facility gave you.",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "signingIn": "Signing in…",
+    "checking": "Checking your session…",
+    "required": "Enter your username and password",
+    "invalid": "That username and password don't match an active account",
+    "error": "Sign-in isn't available right now. Try again in a minute.",
+    "expiredTitle": "You were signed out",
+    "expiredBody": "Your session ended, so patient details were cleared from this screen. Sign in to continue."
   }
 }

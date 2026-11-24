@@ -14,6 +14,15 @@ spring:
 
 server:
   port: ${PORT:8080}
+  servlet:
+    session:
+      timeout: 30m # idle; TODO(phase-2): confirm with facilities and the DHA security checklist
+      cookie:
+        name: GWENA_SESSION
+        http-only: true
+        same-site: strict
+        # Must be true behind HTTPS; production refuses to start otherwise.
+        secure: ${SESSION_COOKIE_SECURE:false}
   error:
     include-message: never
     include-stacktrace: never
@@ -35,6 +44,11 @@ logging:
       console: com.trovanahub.gwena.api.logging.RedactingJsonLogFormatter
 
 gwena:
+  tenancy:
+    tenant-id: ${GWENA_TENANT_ID:}
+  dev-seed:
+    # Development only: creates sample staff accounts with this password. Production refuses it.
+    password: ${GWENA_DEV_SEED_PASSWORD:}
   afyalink:
     base-url: ${AFYALINK_BASE_URL}
     client:

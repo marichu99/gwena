@@ -1,34 +1,34 @@
+import { api } from '../api/client';
 import type { Patient } from '../patients/patient';
 
 /*
- * GWENA's own view model for eligibility and visits. It is provisional: the AfyaLink eligibility and
- * visit APIs are not yet documented to us, so nothing here claims to be their payload.
- * TODO(DHA-SPEC): map from the real responses once known (OQ-ELG-01 reasons and codes, OQ-ELG-02 visit
- * parameters and confirmation, OQ-ELG-03 scheme detail including limits and balances).
+ * Eligibility as AfyaLink returns it (docs/dha/afyalink-public-api.md §4), and GWENA's provisional
+ * visit model. Visits are reworked in step 2b for consent (OTP or biometrics) and POST /claims/visit.
  */
 
-/** Scheme names as listed in the DHA HMIS-SHA integration checklist (ELG-03). Shown as acronyms only. */
-export const SCHEMES = ['SHIF', 'ECCIF', 'PCIF', 'POMF', 'ECDF'] as const;
-export type Scheme = (typeof SCHEMES)[number];
-
-export type SchemeStatus = 'covered' | 'notCovered' | 'waiting';
-
+/** One scheme's cover, in AfyaLink's own words. */
 export interface SchemeCover {
-  readonly scheme: Scheme;
-  readonly status: SchemeStatus;
-  /** ISO dates when known. */
+  readonly name: string;
+  readonly memberType?: string;
+  /** TODO(DHA-SPEC): the status values are not published (OQ-ELG-01); shown as sent, never coloured. */
+  readonly status?: string;
   readonly from?: string;
   readonly to?: string;
-  readonly waitingUntil?: string;
+  readonly reason?: string;
+  readonly message?: string;
+  /** AfyaLink's suggested fix, shown to staff as is (OQ-ELG-04). */
+  readonly possibleSolution?: string;
 }
 
 export interface EligibilityResult {
-  readonly eligible: boolean;
   /** ISO date-time of the check. */
   readonly checkedAt: string;
+  readonly isAlive?: boolean;
+  /** AfyaLink says the patient is not alive: DHA requires every transaction to be blocked. */
+  readonly mustBlock: boolean;
+  readonly statusCode?: string;
+  readonly statusDesc?: string;
   readonly schemes: readonly SchemeCover[];
-  /** Reasons as text, shown exactly as the HIE returns them, until reason codes are known (OQ-ELG-01). */
-  readonly reasons: readonly string[];
 }
 
 /** Care scenarios from the DHA readiness questionnaire Q12 (CLM-13). Emergency is a separate flag. */
@@ -47,7 +47,7 @@ export interface VisitDraft {
 export interface Visit {
   readonly id: string;
   readonly patientId: string;
-  /** GWENA's visit number. The SHA visit reference, if any, is OQ-ELG-02. */
+  /** GWENA's visit number. */
   readonly reference: string;
   readonly careSetting: CareSetting;
   readonly emergency: boolean;
@@ -68,15 +68,22 @@ export interface CareService {
 }
 
 /**
- * Whether staff must confirm they told the patient SHA cover isn't confirmed. This is GWENA's own
- * safeguard, not an SHA rule: it never blocks care, it makes sure the patient knows. Emergencies are
- * exempt. Whether SHA allows a visit to start without confirmed cover is OQ-ELG-06.
+ * Whether GWENA can treat cover as confirmed. Never yet: AfyaLink's status values are not published,
+ * so GWENA doesn't interpret them. TODO(DHA-SPEC): decide from real sandbox values (OQ-ELG-01).
+ */
+export function coverConfirmed(_result: EligibilityResult | undefined): boolean {
+  return false;
+}
+
+/**
+ * Whether staff must confirm they told the patient SHA cover isn't confirmed. GWENA's own safeguard,
+ * not an SHA rule: it never blocks care, and emergencies are exempt (OQ-ELG-06).
  */
 export function needsCoverAcknowledgement(
   emergency: boolean,
   eligibility: EligibilityResult | undefined,
 ): boolean {
-  return !emergency && !eligibility?.eligible;
+  return !emergency && !coverConfirmed(eligibility);
 }
 
 export function checkVisitDraft(
@@ -88,11 +95,67 @@ export function checkVisitDraft(
     : {};
 }
 
-/** Until the GWENA API offers eligibility and visits. Never calls the network. */
+/** Never calls the network. */
 export const notConnectedCare: CareService = {
   checkEligibility: () => Promise.resolve({ status: 'not-connected' }),
   startVisit: () => Promise.resolve({ status: 'not-connected' }),
 };
+
+/** GWENA's API response (PatientLookupController.EligibilityView). */
+export interface EligibilityView {
+  readonly checkedAt: string;
+  readonly isAlive?: boolean | null;
+  readonly mustBlockTransactions: boolean;
+  readonly statusCode?: string | null;
+  readonly statusDesc?: string | null;
+  readonly schemes: readonly {
+    readonly name?: string | null;
+    readonly memberType?: string | null;
+    readonly coverageStatus?: string | null;
+    readonly coverageStart?: string | null;
+    readonly coverageEnd?: string | null;
+    readonly reason?: string | null;
+    readonly message?: string | null;
+    readonly possibleSolution?: string | null;
+  }[];
+}
+
+const opt = (v: string | null | undefined) => (v == null || v === '' ? undefined : v);
+
+export function fromEligibilityView(v: EligibilityView): EligibilityResult {
+  return {
+    checkedAt: v.checkedAt,
+    isAlive: v.isAlive ?? undefined,
+    mustBlock: v.mustBlockTransactions,
+    statusCode: opt(v.statusCode),
+    statusDesc: opt(v.statusDesc),
+    schemes: v.schemes.map((s) => ({
+      name: s.name ?? '',
+      memberType: opt(s.memberType),
+      status: opt(s.coverageStatus),
+      from: opt(s.coverageStart),
+      to: opt(s.coverageEnd),
+      reason: opt(s.reason),
+      message: opt(s.message),
+      possibleSolution: opt(s.possibleSolution),
+    })),
+  };
+}
+
+/** Eligibility through GWENA's API. Visits are not connected until step 2b. */
+export function apiCare(): CareService {
+  return {
+    async checkEligibility(patient) {
+      if (!patient.crId) return { status: 'not-connected' };
+      const v = await api<EligibilityView>('POST', '/api/patients/eligibility', {
+        crId: patient.crId,
+      });
+      return { status: 'ok', result: fromEligibilityView(v) };
+    },
+    // TODO(step-2b): consent by OTP or biometrics, then POST /claims/visit through GWENA's API.
+    startVisit: () => Promise.resolve({ status: 'not-connected' }),
+  };
+}
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -105,17 +168,18 @@ export function sampleCare(
   return {
     async checkEligibility(patient) {
       await delay(latencyMs);
-      const known = results[patient.id];
       const checkedAt = new Date().toISOString();
-      if (known) return { status: 'ok', result: { ...known, checkedAt } };
+      const known = results[patient.id];
       return {
         status: 'ok',
-        result: {
-          eligible: false,
-          checkedAt,
-          schemes: [],
-          reasons: ['No SHA membership found for these identifiers.'],
-        },
+        result: known
+          ? { ...known, checkedAt }
+          : {
+              checkedAt,
+              mustBlock: false,
+              statusDesc: 'Sample: no SHA membership found',
+              schemes: [],
+            },
       };
     },
     async startVisit(draft) {

@@ -1,44 +1,34 @@
 import { MagnifyingGlass } from '@phosphor-icons/react';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
+import { errorCode } from '../api/client';
 import { useApp } from '../app/context';
 import { href } from '../app/router';
 import { useSearchFocusTarget } from '../app/search-focus';
 import { formatDate } from '../i18n';
-import { Notice } from '../ui/Notice';
-import { Segmented } from '../ui/Segmented';
 import { TextField } from '../ui/Field';
-import type { SearchOutcome, SearchQuery } from './directory';
-import {
-  IDENTIFIER_KINDS,
-  matchesFormat,
-  normalizeIdentifier,
-  type IdentifierKind,
-} from './identifiers';
-import { ageOf, fullName, todayIso, type Patient } from './patient';
+import { errorKey } from '../ui/errors';
+import { Notice } from '../ui/Notice';
+import type { SearchOutcome } from './directory';
+import { displayIds, displayName } from './display';
+import { matchesFormat, normalizeIdentifier } from './identifiers';
+import { displayAge, todayIso, type Patient } from './patient';
+import { IG_KIND_FOR, REGISTRY_ID_TYPES, type RegistryIdType } from './registry-ids';
 
-type Mode = 'id' | 'name';
 type SearchState =
   | { readonly phase: 'idle' }
   | { readonly phase: 'loading' }
   | { readonly phase: 'done'; readonly outcome: SearchOutcome }
-  | { readonly phase: 'failed' };
+  | { readonly phase: 'failed'; readonly code: string };
 
-const INPUT_MODE: Record<IdentifierKind, 'numeric' | 'tel' | 'text'> = {
-  shaNumber: 'text',
-  nationalId: 'numeric',
-  phone: 'tel',
-  householdNumber: 'text',
-};
+const NUMERIC: ReadonlySet<RegistryIdType> = new Set(['NATIONAL_ID']);
 
+/** Client Registry search by one identifier (CR-01). The registry API has no name search (OQ-CR-01). */
 export function FindPatient() {
   const { t } = useTranslation();
   const { directory } = useApp();
-  const [mode, setMode] = useState<Mode>('id');
-  const [kind, setKind] = useState<IdentifierKind>('nationalId');
+  const [type, setType] = useState<RegistryIdType>('NATIONAL_ID');
   const [value, setValue] = useState('');
-  const [name, setName] = useState('');
-  const [birthDate, setBirthDate] = useState('');
   const [missing, setMissing] = useState(false);
   const [formatWarning, setFormatWarning] = useState(false);
   const [state, setState] = useState<SearchState>({ phase: 'idle' });
@@ -51,35 +41,29 @@ export function FindPatient() {
     setState({ phase: 'idle' });
     setMissing(false);
     setFormatWarning(false);
-  }, [mode, kind]);
+  }, [type]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const query: SearchQuery | undefined =
-      mode === 'id'
-        ? value.trim()
-          ? { by: 'identifier', kind, value }
-          : undefined
-        : name.trim()
-          ? { by: 'name', name, birthDate: birthDate || undefined }
-          : undefined;
-    if (!query) {
+    if (!value.trim()) {
       setMissing(true);
       searchRef.current?.focus();
       return;
     }
     setMissing(false);
-    setFormatWarning(mode === 'id' && !matchesFormat(kind, normalizeIdentifier(kind, value)));
+    const kind = IG_KIND_FOR[type];
+    setFormatWarning(kind !== undefined && !matchesFormat(kind, normalizeIdentifier(kind, value)));
     const ticket = ++latest.current;
     setState({ phase: 'loading' });
     try {
-      const outcome = await directory.search(query);
+      const outcome = await directory.search({ type, value });
       if (ticket === latest.current) setState({ phase: 'done', outcome });
-    } catch {
-      if (ticket === latest.current) setState({ phase: 'failed' });
+    } catch (err) {
+      if (ticket === latest.current) setState({ phase: 'failed', code: errorCode(err) });
     }
   }
 
+  const kind = IG_KIND_FOR[type];
   return (
     <div className="find">
       <header className="page__header">
@@ -88,66 +72,46 @@ export function FindPatient() {
       </header>
 
       <form className="search" onSubmit={onSubmit} noValidate role="search">
-        <Segmented<Mode>
-          legend={t('find.mode')}
-          name="mode"
-          value={mode}
-          onChange={setMode}
-          options={[
-            { value: 'id', label: t('find.byId') },
-            { value: 'name', label: t('find.byName') },
-          ]}
-        />
-
-        {mode === 'id' ? (
-          <>
-            <Segmented<IdentifierKind>
-              legend={t('find.idType')}
-              name="kind"
-              value={kind}
-              onChange={setKind}
-              options={IDENTIFIER_KINDS.map((k) => ({ value: k, label: t(`identifier.${k}`) }))}
-            />
-            <div className="search__row">
-              <TextField
-                key={kind}
-                inputRef={searchRef}
-                label={t(`identifier.${kind}`)}
-                hint={t(`identifierHint.${kind}`)}
-                mono
-                inputMode={INPUT_MODE[kind]}
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-                error={missing ? t('find.valueRequired') : undefined}
-                warning={formatWarning ? t(`identifierWarning.${kind}`) : undefined}
-                aria-keyshortcuts="/"
-              />
-              <SearchButton />
-            </div>
-          </>
-        ) : (
-          <div className="search__row search__row--name">
-            <TextField
-              inputRef={searchRef}
-              label={t('find.name')}
-              hint={t('find.nameHint')}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              error={missing ? t('find.nameRequired') : undefined}
-              aria-keyshortcuts="/"
-            />
-            <TextField
-              type="date"
-              label={t('find.birthDate')}
-              hint={t('find.birthDateHint')}
-              optional
-              max={todayIso()}
-              value={birthDate}
-              onChange={(e) => setBirthDate(e.target.value)}
-            />
-            <SearchButton />
+        <div className="search__row search__row--typed">
+          <div className="field">
+            <label className="field__label" htmlFor="find-type">
+              {t('find.idType')}
+            </label>
+            <p className="field__hint" id="find-type-hint">
+              {t('find.idTypeHint')}
+            </p>
+            <select
+              id="find-type"
+              className="input select"
+              aria-describedby="find-type-hint"
+              value={type}
+              onChange={(e) => setType(e.target.value as RegistryIdType)}
+            >
+              {REGISTRY_ID_TYPES.map((id) => (
+                <option key={id} value={id}>
+                  {t(`registryId.${id}`)}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
+          <TextField
+            key={type}
+            inputRef={searchRef}
+            label={t('find.number', { type: t(`registryId.${type}`) })}
+            hint={kind ? t(`identifierHint.${kind}`) : t('find.numberHint')}
+            mono
+            inputMode={NUMERIC.has(type) ? 'numeric' : 'text'}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            error={missing ? t('find.valueRequired') : undefined}
+            warning={formatWarning && kind ? t(`identifierWarning.${kind}`) : undefined}
+            aria-keyshortcuts="/"
+          />
+          <button type="submit" className="btn btn--primary search__submit">
+            <MagnifyingGlass aria-hidden weight="bold" />
+            {t('find.submit')}
+          </button>
+        </div>
         <p className="search__shortcut">
           <Trans i18nKey="find.shortcut" components={{ kbd: <kbd /> }} />
         </p>
@@ -163,16 +127,6 @@ export function FindPatient() {
   );
 }
 
-function SearchButton() {
-  const { t } = useTranslation();
-  return (
-    <button type="submit" className="btn btn--primary search__submit">
-      <MagnifyingGlass aria-hidden weight="bold" />
-      {t('find.submit')}
-    </button>
-  );
-}
-
 function Results({ state }: { state: SearchState }) {
   const { t } = useTranslation();
   switch (state.phase) {
@@ -182,7 +136,7 @@ function Results({ state }: { state: SearchState }) {
       return (
         <div className="skeleton" role="status">
           <span className="visually-hidden">{t('find.searching')}</span>
-          {[0, 1, 2].map((i) => (
+          {[0, 1].map((i) => (
             <div key={i} className="skeleton__row" aria-hidden>
               <span className="skeleton__bar skeleton__bar--wide" />
               <span className="skeleton__bar" />
@@ -191,7 +145,11 @@ function Results({ state }: { state: SearchState }) {
         </div>
       );
     case 'failed':
-      return <Notice tone="problem" title={t('find.notConnectedTitle')} />;
+      return (
+        <Notice tone="problem" title={t(`errors.${errorKey(state.code)}.title`)}>
+          {t(`errors.${errorKey(state.code)}.body`)}
+        </Notice>
+      );
     case 'done':
       if (state.outcome.status === 'not-connected') {
         return (
@@ -228,25 +186,27 @@ function ResultList({ patients }: { patients: readonly Patient[] }) {
       <p className="results__hint">{t('find.resultsHint')}</p>
       <ul className="results__list">
         {patients.map((p, i) => {
-          const age = ageOf(p.birthDate, today);
+          const age = displayAge(p, today);
           return (
             <li key={p.id} style={{ '--i': i } as CSSProperties}>
               <a className="result" href={href.patient(p.id)}>
                 <span className="result__who">
-                  <span className="result__name">{fullName(p)}</span>
+                  <span className="result__name">{displayName(p, t)}</span>
                   <span className="result__facts">
                     <span>{t(`sex.${p.sex}`)}</span>
-                    <span>{t(`age.${age.unit}`, { count: age.count })}</span>
-                    <span>
-                      {t('patient.born', { date: formatDate(p.birthDate, i18n.language) })}
-                    </span>
+                    {age && <span>{t(`age.${age.unit}`, { count: age.count })}</span>}
+                    {p.birthDate && (
+                      <span>
+                        {t('patient.born', { date: formatDate(p.birthDate, i18n.language) })}
+                      </span>
+                    )}
                   </span>
                 </span>
                 <span className="result__ids">
-                  {IDENTIFIER_KINDS.filter((k) => p.identifiers[k]).map((k) => (
-                    <span key={k} className="result__id">
-                      <span className="label">{t(`identifier.${k}`)}</span>
-                      <span className="mono">{p.identifiers[k]}</span>
+                  {displayIds(p, t).map((id) => (
+                    <span key={id.key} className="result__id">
+                      <span className="label">{id.label}</span>
+                      <span className="mono">{id.value}</span>
                     </span>
                   ))}
                 </span>

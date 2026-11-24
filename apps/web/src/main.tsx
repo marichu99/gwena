@@ -10,12 +10,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './i18n';
-import {
-  notConnectedDirectory,
-  sampleDirectory,
-  type PatientDirectory,
-} from './patients/directory';
-import { notConnectedCare, sampleCare, type CareService } from './visits/care';
+import { apiDirectory, sampleDirectory, type PatientDirectory } from './patients/directory';
+import { apiCare, sampleCare, type CareService } from './visits/care';
 import './styles/tokens.css';
 import './styles/app.css';
 
@@ -28,7 +24,7 @@ async function chooseServices(): Promise<{ directory: PatientDirectory; care: Ca
     ]);
     return { directory: sampleDirectory(SAMPLE_PATIENTS), care: sampleCare(SAMPLE_ELIGIBILITY) };
   }
-  return { directory: notConnectedDirectory, care: notConnectedCare };
+  return { directory: apiDirectory(), care: apiCare() };
 }
 
 void chooseServices().then(({ directory, care }) => {

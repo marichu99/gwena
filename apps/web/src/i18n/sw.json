@@ -10,7 +10,10 @@
     "patients": "Wagonjwa",
     "later": "Awamu zijazo",
     "hieNotConnected": "HIE haijaunganishwa",
-    "sampleBanner": "Data ya mfano. Hawa si wagonjwa halisi na hakuna kinachotumwa kwa HIE."
+    "sampleBanner": "Data ya mfano. Hawa si wagonjwa halisi na hakuna kinachotumwa kwa HIE.",
+    "signOut": "Toka",
+    "signedInAs": "Umeingia kama {{name}}",
+    "noFacility": "Akaunti hii haijaunganishwa na kituo, kwa hivyo utafutaji kwenye sajili utashindwa. Mjulishe msimamizi wa mfumo."
   },
   "nav": {
     "find": "Tafuta mgonjwa",
@@ -60,19 +63,11 @@
   },
   "find": {
     "title": "Tafuta mgonjwa",
-    "intro": "Tafuta kwenye Sajili ya Kitaifa ya Wateja kwa kitambulisho alicho nacho mgonjwa. Tafuta kabla ya kusajili, ili mtu asipate rekodi ya pili.",
-    "mode": "Tafuta kwa",
-    "byId": "Kitambulisho",
-    "byName": "Jina na tarehe ya kuzaliwa",
+    "intro": "Tafuta kwenye Sajili ya Kitaifa ya Wateja kwa kitambulisho ambacho mgonjwa anacho. Tafuta kabla ya kusajili, ili mtu asiwe na rekodi mbili.",
     "idType": "Aina ya kitambulisho",
-    "name": "Jina",
-    "nameHint": "Sehemu yoyote ya jina",
-    "birthDate": "Tarehe ya kuzaliwa",
-    "birthDateHint": "Hupunguza matokeo",
     "submit": "Tafuta",
     "shortcut": "Bonyeza <kbd>/</kbd> kurudi kwenye utafutaji",
     "valueRequired": "Weka kitambulisho ili kutafuta",
-    "nameRequired": "Weka jina ili kutafuta",
     "searching": "Inatafuta kwenye sajili",
     "notConnectedTitle": "Utafutaji wa wagonjwa haupatikani bado",
     "notConnectedBody": "Kituo hiki hakijaunganishwa na Sajili ya Kitaifa ya Wateja, kwa hivyo hakuna kilichotafutwa. Muombe msimamizi wa mfumo akamilishe usanidi wa HIE.",
@@ -80,7 +75,10 @@
     "noneBody": "Thibitisha maelezo na mgonjwa kisha utafute tena, au umsajili.",
     "results_one": "Mgonjwa 1 amepatikana",
     "results_other": "Wagonjwa {{count}} wamepatikana",
-    "resultsHint": "Thibitisha jina, jinsia na tarehe ya kuzaliwa na mgonjwa kabla ya kufungua rekodi."
+    "resultsHint": "Thibitisha jina, jinsia na tarehe ya kuzaliwa na mgonjwa kabla ya kufungua rekodi.",
+    "idTypeHint": "Nambari ya Sajili inapendekezwa",
+    "number": "Nambari ya {{type}}",
+    "numberHint": "Iandike kama ilivyo kwenye hati."
   },
   "patient": {
     "summary": "Muhtasari wa mgonjwa",
@@ -138,25 +136,24 @@
     "check": "Angalia ustahiki",
     "checkAgain": "Angalia tena",
     "checking": "Inaangalia bima ya SHA",
-    "eligible": "Anastahiki",
-    "notEligible": "Hastahiki",
     "checkedAt": "Iliangaliwa saa {{time}}",
     "scheme": "Mpango",
     "status": "Hali",
     "period": "Kipindi cha bima",
     "periodRange": "{{from}} hadi {{to}}",
-    "waitingUntil": "Hadi {{date}}",
     "noPeriod": "Haijatolewa",
     "noSchemes": "Hakuna mpango wa bima uliorejeshwa.",
-    "reasons": "Sababu",
-    "nextTitle": "Cha kufanya",
-    "nextSteps": "Thibitisha kitambulisho cha mgonjwa kisha uangalie tena. Mgonjwa akiamini anapaswa kulipiwa, anahitaji kuwasiliana na SHA.",
     "notConnectedTitle": "Ukaguzi wa ustahiki haupatikani bado",
     "notConnectedBody": "Kituo hiki hakijaunganishwa na HIE, kwa hivyo bima haikuweza kuangaliwa.",
-    "failedTitle": "Ukaguzi haukukamilika",
-    "failedBody": "Jaribu tena. Ikiendelea kushindwa, mjulishe msimamizi wa mfumo.",
     "unidentifiedBody": "Ustahiki hauwezi kuangaliwa hadi mgonjwa atambulike. GWENA haichelewishi huduma ya dharura kwa sababu ya ukaguzi wa ustahiki.",
-    "intro": "Huangalia bima ya SHA ya mgonjwa kupitia HIE."
+    "intro": "Huangalia bima ya SHA ya mgonjwa kupitia HIE.",
+    "received": "Jibu limepokelewa",
+    "why": "Sababu:",
+    "whatToDo": "Cha kufanya:",
+    "periodFrom": "Kuanzia {{date}}",
+    "periodTo": "Hadi {{date}}",
+    "deceasedTitle": "Sajili inaonyesha mgonjwa huyu amefariki",
+    "deceasedBody": "Huduma za SHA haziwezi kuendelea kwa rekodi hii. Thibitisha utambulisho wa mgonjwa na kitambulisho kilichotafutwa. Ikiwa rekodi si sahihi, mgonjwa au familia yake lazima airekebishe kwenye sajili."
   },
   "visit": {
     "title": "Anzisha ziara",
@@ -211,5 +208,58 @@
     "title": "Utambulisho haujathibitishwa",
     "body": "Hii ni rekodi ya muda ya mgonjwa wa dharura. Kuiunganisha na rekodi ya sajili ya mgonjwa hakupatikani bado.",
     "approxAge": "Takriban miaka {{count}}"
+  },
+  "registryId": {
+    "NATIONAL_ID": "Kitambulisho cha Taifa",
+    "CLIENT_REGISTRY_ID": "Nambari ya Sajili ya Wateja",
+    "BIRTH_CERTIFICATE": "Cheti cha kuzaliwa",
+    "BIRTH_NOTIFICATION": "Arifa ya kuzaliwa",
+    "ALIEN_ID": "Kitambulisho cha mgeni",
+    "REFUGEE_ID": "Kitambulisho cha mkimbizi",
+    "MANDATE_NUMBER": "Nambari ya mamlaka"
+  },
+  "errors": {
+    "HIE_UNAVAILABLE": {
+      "title": "HIE haijibu",
+      "body": "Hakuna kilichobadilishwa. Jaribu tena baada ya dakika moja. Ikiendelea, mjulishe msimamizi wa mfumo."
+    },
+    "HIE_AUTH": {
+      "title": "GWENA imeshindwa kuingia kwenye HIE",
+      "body": "Vitambulisho vya HIE vya kituo hiki vimekataliwa. Mjulishe msimamizi wa mfumo."
+    },
+    "HIE_REJECTED": {
+      "title": "HIE imekataa ombi",
+      "body": "Hakikisha aina na nambari ya kitambulisho na mgonjwa, kisha ujaribu tena."
+    },
+    "NO_FACILITY": {
+      "title": "Akaunti yako haina kituo",
+      "body": "Msimamizi wa mfumo anahitaji kuunganisha mfumo huu na kituo kabla hujatafuta."
+    },
+    "NETWORK": {
+      "title": "GWENA haipatikani",
+      "body": "Angalia muunganisho wa mtandao wa kompyuta hii, kisha ujaribu tena."
+    },
+    "GENERIC": {
+      "title": "Kuna hitilafu",
+      "body": "Jaribu tena. Ikiendelea kushindwa, mjulishe msimamizi wa mfumo."
+    },
+    "FORBIDDEN": {
+      "title": "Akaunti yako haiwezi kufanya hivi",
+      "body": "Jukumu lako halijumuishi kazi hii. Ukiihitaji, muulize msimamizi wa mfumo."
+    }
+  },
+  "signIn": {
+    "title": "Ingia",
+    "intro": "Tumia akaunti uliyopewa na kituo chako.",
+    "username": "Jina la mtumiaji",
+    "password": "Nenosiri",
+    "submit": "Ingia",
+    "signingIn": "Inaingia…",
+    "checking": "Inakagua kipindi chako…",
+    "required": "Andika jina la mtumiaji na nenosiri",
+    "invalid": "Jina la mtumiaji na nenosiri havilingani na akaunti hai",
+    "error": "Kuingia hakupatikani sasa hivi. Jaribu tena baada ya dakika moja.",
+    "expiredTitle": "Umetolewa",
+    "expiredBody": "Kipindi chako kimeisha, kwa hivyo taarifa za wagonjwa zimeondolewa kwenye skrini hii. Ingia ili uendelee."
   }
 }

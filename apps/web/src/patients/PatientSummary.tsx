@@ -6,6 +6,7 @@ import { formatTime } from '../i18n';
 import { Notice } from '../ui/Notice';
 import { EligibilityPanel } from '../visits/EligibilityPanel';
 import { settingLabel } from '../visits/StartVisit';
+import { displayIds } from './display';
 import { IDENTIFIER_KINDS, matchesFormat } from './identifiers';
 import { RecordLoading, RecordNotFound } from './RecordNotFound';
 import { usePatientRecord } from './usePatientRecord';
@@ -13,7 +14,7 @@ import { usePatientRecord } from './usePatientRecord';
 export function PatientSummary({ id }: { id: string }) {
   const { t, i18n } = useTranslation();
   const record = usePatientRecord(id);
-  const { visits } = useApp();
+  const { visits, eligibility } = useApp();
 
   if (record.state === 'loading') return <RecordLoading />;
   if (record.state === 'missing') return <RecordNotFound />;
@@ -56,7 +57,7 @@ export function PatientSummary({ id }: { id: string }) {
         ) : (
           <div className="summary__row">
             <p className="section__text">{t('visit.none')}</p>
-            {!patient.unidentified && (
+            {!patient.unidentified && !eligibility[id]?.mustBlock && (
               <a className="btn btn--primary" href={href.startVisit(id)}>
                 <Play aria-hidden weight="fill" />
                 {t('visit.start')}
@@ -86,26 +87,37 @@ export function PatientSummary({ id }: { id: string }) {
               </dd>
             </div>
           )}
-          {IDENTIFIER_KINDS.map((kind) => {
-            const value = patient.identifiers[kind];
-            return (
-              <div key={kind} className="facts__item">
-                <dt className="label">{t(`identifier.${kind}`)}</dt>
-                <dd>
-                  {value ? (
-                    <>
-                      <span className="mono">{value}</span>
-                      {!matchesFormat(kind, value) && (
-                        <span className="chip chip--attention">{t('patient.formatWarning')}</span>
+          {patient.registryIds
+            ? displayIds(patient, t).map((id) => (
+                <div key={id.key} className="facts__item">
+                  <dt className="label">{id.label}</dt>
+                  <dd>
+                    <span className="mono">{id.value}</span>
+                  </dd>
+                </div>
+              ))
+            : IDENTIFIER_KINDS.map((kind) => {
+                const value = patient.identifiers[kind];
+                return (
+                  <div key={kind} className="facts__item">
+                    <dt className="label">{t(`identifier.${kind}`)}</dt>
+                    <dd>
+                      {value ? (
+                        <>
+                          <span className="mono">{value}</span>
+                          {!matchesFormat(kind, value) && (
+                            <span className="chip chip--attention">
+                              {t('patient.formatWarning')}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span className="facts__empty">{t('patient.notRecorded')}</span>
                       )}
-                    </>
-                  ) : (
-                    <span className="facts__empty">{t('patient.notRecorded')}</span>
-                  )}
-                </dd>
-              </div>
-            );
-          })}
+                    </dd>
+                  </div>
+                );
+              })}
         </dl>
       </section>
     </div>

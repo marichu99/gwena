@@ -1,22 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { emptyDraft } from './patient';
-import { notConnectedDirectory, sampleDirectory } from './directory';
+import { fromPatientView, notConnectedDirectory, sampleDirectory } from './directory';
 import { SAMPLE_PATIENTS } from './sample-patients';
 
 describe('sampleDirectory', () => {
   const dir = () => sampleDirectory(SAMPLE_PATIENTS, 0);
 
-  it('finds by identifier after normalising what was typed', async () => {
-    const r = await dir().search({ by: 'identifier', kind: 'phone', value: '0722 904 417' });
-    expect(r.status === 'ok' && r.patients.map((p) => p.id)).toEqual(['s2']);
-  });
-
-  it('finds by any part of the name, ignoring case and accents, narrowed by birth date', async () => {
+  it('finds by a registry ID type that maps to a Kenya Core identifier', async () => {
     const d = dir();
-    const all = await d.search({ by: 'name', name: 'wanjiru' });
-    expect(all.status === 'ok' && all.patients.map((p) => p.id)).toEqual(['s2', 's3']);
-    const one = await d.search({ by: 'name', name: 'WANJIRU', birthDate: '2001-02-17' });
-    expect(one.status === 'ok' && one.patients.map((p) => p.id)).toEqual(['s3']);
+    const withId = SAMPLE_PATIENTS.find((p) => p.identifiers.nationalId)!;
+    const id = withId.identifiers.nationalId!;
+    const r = await d.search({ type: 'NATIONAL_ID', value: ` ${id} ` });
+    expect(r.status === 'ok' && r.patients.map((p) => p.id)).toEqual([withId.id]);
+    const none = await d.search({ type: 'REFUGEE_ID', value: id });
+    expect(none.status === 'ok' && none.patients).toEqual([]);
   });
 
   it('registers into memory with normalised identifiers', async () => {
@@ -42,7 +39,7 @@ describe('sampleDirectory', () => {
 
 describe('notConnectedDirectory', () => {
   it('reports not connected instead of pretending', async () => {
-    expect(await notConnectedDirectory.search({ by: 'name', name: 'x' })).toEqual({
+    expect(await notConnectedDirectory.search({ type: 'NATIONAL_ID', value: '1' })).toEqual({
       status: 'not-connected',
     });
     expect(await notConnectedDirectory.register(emptyDraft())).toEqual({ status: 'not-connected' });
@@ -61,5 +58,46 @@ describe('sampleDirectory unidentified arrivals', () => {
       identifiers: {},
       unidentified: { reference: expect.stringMatching(/^U-\d{8}-001$/), approxAgeYears: 40 },
     });
+  });
+});
+
+describe('fromPatientView', () => {
+  it('maps the registry patient, keeping the CR id out of the local key', () => {
+    const p = fromPatientView(
+      {
+        crId: 'CR123',
+        firstName: 'Amina',
+        middleName: null,
+        lastName: 'Otieno',
+        gender: 'FEMALE',
+        dateOfBirth: '1990-04-02T00:00:00',
+        phone: null,
+        identifiers: [
+          { type: 'ClientRegistry ID', number: 'CR123' },
+          { type: 'National ID', number: '12345678' },
+        ],
+      },
+      'r1abc',
+    );
+    expect(p).toMatchObject({
+      id: 'r1abc',
+      crId: 'CR123',
+      sex: 'female',
+      birthDate: '1990-04-02',
+      registryIds: [
+        { type: 'ClientRegistry ID', value: 'CR123' },
+        { type: 'National ID', value: '12345678' },
+      ],
+    });
+    expect(p.otherNames).toBeUndefined();
+  });
+
+  it('drops dates and sexes it cannot read instead of guessing', () => {
+    const p = fromPatientView(
+      { crId: 'x', gender: 'dunno', dateOfBirth: '02/04/1990', identifiers: [] },
+      'k',
+    );
+    expect(p.sex).toBe('unknown');
+    expect(p.birthDate).toBe('');
   });
 });

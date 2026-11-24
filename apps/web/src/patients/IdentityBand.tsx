@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from '../app/context';
 import { href, navigate } from '../app/router';
 import { formatDate } from '../i18n';
-import { IDENTIFIER_KINDS } from './identifiers';
-import { displayName } from './display';
+import { displayIds, displayName } from './display';
 import { displayAge, todayIso, type Patient } from './patient';
 
 /**
@@ -44,10 +43,10 @@ export function IdentityBand({ patient }: { patient: Patient }) {
             <dd className="mono">{patient.unidentified.reference}</dd>
           </div>
         )}
-        {IDENTIFIER_KINDS.filter((k) => patient.identifiers[k]).map((kind) => (
-          <div key={kind}>
-            <dt className="label">{t(`identifier.${kind}`)}</dt>
-            <dd className="mono">{patient.identifiers[kind]}</dd>
+        {displayIds(patient, t).map((id) => (
+          <div key={id.key}>
+            <dt className="label">{id.label}</dt>
+            <dd className="mono">{id.value}</dd>
           </div>
         ))}
       </dl>

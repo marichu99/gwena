@@ -22,7 +22,8 @@ import { EligibilityPanel } from './EligibilityPanel';
 export function StartVisit({ id }: { id: string }) {
   const { t } = useTranslation();
   const record = usePatientRecord(id);
-  const { visits } = useApp();
+  const { visits, eligibility } = useApp();
+  const cover = eligibility[id];
   // The visit started on this screen, so it confirms the start instead of reporting an open visit.
   const [started, setStarted] = useState<Visit>();
 
@@ -48,7 +49,7 @@ export function StartVisit({ id }: { id: string }) {
             </h2>
             <EligibilityPanel patient={record.patient} autoCheck />
           </section>
-          <VisitForm patientId={id} onStarted={setStarted} />
+          {cover?.mustBlock ? null : <VisitForm patientId={id} onStarted={setStarted} />}
         </>
       )}
     </div>

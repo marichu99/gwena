@@ -40,9 +40,9 @@ class ApiIntegrationTest {
   }
 
   @Test
-  void everythingElseIsDeniedByDefault() throws Exception {
-    mvc.perform(get("/api/patients")).andExpect(status().isForbidden());
-    mvc.perform(get("/actuator/health")).andExpect(status().isForbidden());
+  void everythingElseNeedsASignedInUser() throws Exception {
+    mvc.perform(get("/api/patients")).andExpect(status().isUnauthorized());
+    mvc.perform(get("/actuator/health")).andExpect(status().isUnauthorized());
   }
 
   @Test
@@ -65,7 +65,7 @@ class ApiIntegrationTest {
         .andExpect(header().string("X-Request-Id", matchesPattern("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")));
 
     assertThat(output.getOut())
-        .contains("GET /api/x -> 403")
+        .contains("GET /api/x -> 401")
         .contains("\"clientRequestId\":\"abc-123-def\"")
         .containsPattern("\"requestId\":\"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\"")
         .doesNotContain("12345678", "secrettoken", "nationalId");
@@ -74,7 +74,7 @@ class ApiIntegrationTest {
   @Test
   void callerRequestIdCannotSmuggleAnIdentifierIntoLogs(CapturedOutput output) throws Exception {
     mvc.perform(get("/api/y").header("X-Request-Id", "23456781"));
-    assertThat(output.getOut()).contains("GET /api/y -> 403").doesNotContain("23456781");
+    assertThat(output.getOut()).contains("GET /api/y -> 401").doesNotContain("23456781");
   }
 
   @Test

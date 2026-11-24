@@ -1,9 +1,18 @@
-import { List, MagnifyingGlass, Plugs, Siren, UserPlus } from '@phosphor-icons/react';
+import {
+  Buildings,
+  List,
+  MagnifyingGlass,
+  Plugs,
+  Siren,
+  SignOut,
+  UserPlus,
+} from '@phosphor-icons/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, setLanguage, type Language } from '../i18n';
 import { IdentityBand } from '../patients/IdentityBand';
 import { useApp } from './context';
+import { useSession } from './session';
 import { href, navigate, type Route } from './router';
 import { isTyping, requestSearchFocus } from './search-focus';
 
@@ -13,6 +22,8 @@ const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', sw: 'Kiswahili
 export function Shell({ route, children }: { route: Route; children: ReactNode }) {
   const { t, i18n } = useTranslation();
   const { directory, openPatient } = useApp();
+  const { session, signOut } = useSession();
+  const me = session.state === 'signedIn' ? session.me : undefined;
   const [menuOpen, setMenuOpen] = useState(false);
 
   // "/" jumps to patient search from anywhere, unless the user is typing.
@@ -96,11 +107,20 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
               {t('shell.menu')}
             </button>
             <span className="topbar__brand">GWENA</span>
-            {/* TODO(phase-1): read the real connection state from the API health endpoint. */}
-            <span className="chip chip--attention topbar__status">
-              <Plugs aria-hidden weight="bold" />
-              {t('shell.hieNotConnected')}
-            </span>
+            {me ? (
+              me.facility && (
+                <span className="topbar__facility topbar__status">
+                  <Buildings aria-hidden />
+                  <span>{me.facility.displayName}</span>
+                  <span className="mono">{me.facility.registryCode}</span>
+                </span>
+              )
+            ) : (
+              <span className="chip chip--attention topbar__status">
+                <Plugs aria-hidden weight="bold" />
+                {t('shell.hieNotConnected')}
+              </span>
+            )}
             <div className="lang" role="group" aria-label={t('common.language')}>
               {LANGUAGES.map((lng) => (
                 <button
@@ -115,7 +135,24 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
                 </button>
               ))}
             </div>
+            {me && (
+              <button
+                type="button"
+                className="btn btn--quiet topbar__signout"
+                onClick={() => void signOut()}
+                title={t('shell.signedInAs', { name: me.username })}
+              >
+                <SignOut aria-hidden />
+                <span>{t('shell.signOut')}</span>
+                <span className="visually-hidden">({me.username})</span>
+              </button>
+            )}
           </div>
+          {me && !me.facility && (
+            <p className="sample-banner" role="note">
+              {t('shell.noFacility')}
+            </p>
+          )}
           {directory.sample && (
             <p className="sample-banner" role="note">
               {t('shell.sampleBanner')}

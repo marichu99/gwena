@@ -19,7 +19,18 @@ public class ProductionGuards implements InitializingBean {
 
   @Override
   public void afterPropertiesSet() {
-    check(environment.acceptsProfiles(Profiles.of("prod")), afyaLink);
+    boolean production = environment.acceptsProfiles(Profiles.of("prod"));
+    check(production, afyaLink);
+    checkSessions(
+        production,
+        !environment.getProperty("gwena.dev-seed.password", "").isBlank(),
+        environment.getProperty("server.servlet.session.cookie.secure", Boolean.class, false));
+  }
+
+  static void checkSessions(boolean production, boolean devSeed, boolean secureCookie) {
+    if (!production) return;
+    if (devSeed) throw new IllegalStateException("gwena.dev-seed.password must not be set in production");
+    if (!secureCookie) throw new IllegalStateException("server.servlet.session.cookie.secure must be true in production");
   }
 
   static void check(boolean production, AfyaLinkProperties afyaLink) {

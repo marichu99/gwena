@@ -23,4 +23,12 @@ class ProductionGuardsTest {
     assertThatCode(() -> ProductionGuards.check(false, new AfyaLinkProperties(URI.create("http://localhost:4010"))))
         .doesNotThrowAnyException();
   }
+
+  @org.junit.jupiter.api.Test
+  void productionRefusesDevAccountsAndInsecureSessionCookies() {
+    assertThatThrownBy(() -> ProductionGuards.checkSessions(true, true, true)).hasMessageContaining("dev-seed");
+    assertThatThrownBy(() -> ProductionGuards.checkSessions(true, false, false)).hasMessageContaining("secure");
+    assertThatCode(() -> ProductionGuards.checkSessions(true, false, true)).doesNotThrowAnyException();
+    assertThatCode(() -> ProductionGuards.checkSessions(false, true, false)).doesNotThrowAnyException();
+  }
 }

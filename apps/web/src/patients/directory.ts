@@ -1,9 +1,19 @@
+import { api } from '../api/client';
 import { normalizeIdentifier, type IdentifierKind } from './identifiers';
-import type { Patient, RegistrationDraft, UnidentifiedDraft } from './patient';
+import {
+  isoDateFrom,
+  sexFromRegistry,
+  type Patient,
+  type RegistrationDraft,
+  type UnidentifiedDraft,
+} from './patient';
+import { IG_KIND_FOR, REGISTRY_ID_WIRE, type RegistryIdType } from './registry-ids';
 
-export type SearchQuery =
-  | { readonly by: 'identifier'; readonly kind: IdentifierKind; readonly value: string }
-  | { readonly by: 'name'; readonly name: string; readonly birthDate?: string };
+/** A registry lookup by one identifier: the registry API has no name or date-of-birth search (OQ-CR-01). */
+export interface SearchQuery {
+  readonly type: RegistryIdType;
+  readonly value: string;
+}
 
 export type SearchOutcome =
   | { readonly status: 'ok'; readonly patients: readonly Patient[] }
@@ -23,12 +33,7 @@ export interface PatientDirectory {
   registerUnidentified(draft: UnidentifiedDraft): Promise<RegisterOutcome>;
 }
 
-/**
- * The default until the GWENA API exposes patient search and registration (Phase 1/2). It never
- * calls the network and says so, so the screens show an honest "not connected" state.
- * TODO(phase-1): replace with a client for GWENA's own API, which reaches the Client Registry
- * through hie-core.
- */
+/** Never calls the network and says so, so the screens show an honest "not connected" state. */
 export const notConnectedDirectory: PatientDirectory = {
   sample: false,
   search: () => Promise.resolve({ status: 'not-connected' }),
@@ -37,8 +42,69 @@ export const notConnectedDirectory: PatientDirectory = {
   registerUnidentified: () => Promise.resolve({ status: 'not-connected' }),
 };
 
+/** The registry fields GWENA's API returns (PatientLookupController.PatientView). */
+export interface PatientView {
+  readonly crId: string;
+  readonly firstName?: string | null;
+  readonly middleName?: string | null;
+  readonly lastName?: string | null;
+  readonly gender?: string | null;
+  readonly dateOfBirth?: string | null;
+  readonly phone?: string | null;
+  readonly identifiers: readonly { readonly type?: string | null; readonly number: string }[];
+}
+
+/** Maps a registry patient for the screens. {@code key} is an opaque local id for the URL. */
+export function fromPatientView(v: PatientView, key: string): Patient {
+  const ids = [{ type: REGISTRY_ID_WIRE.CLIENT_REGISTRY_ID, value: v.crId }];
+  for (const i of v.identifiers) {
+    if (i.number && !(i.type === REGISTRY_ID_WIRE.CLIENT_REGISTRY_ID && i.number === v.crId)) {
+      ids.push({ type: i.type ?? '', value: i.number });
+    }
+  }
+  return {
+    id: key,
+    crId: v.crId,
+    givenName: v.firstName ?? '',
+    otherNames: v.middleName ?? undefined,
+    familyName: v.lastName ?? '',
+    sex: sexFromRegistry(v.gender ?? undefined),
+    birthDate: isoDateFrom(v.dateOfBirth ?? undefined),
+    identifiers: v.phone ? { phone: v.phone } : {},
+    registryIds: ids,
+  };
+}
+
+/**
+ * Patients from the national Client Registry, through GWENA's API. Results are kept in memory for
+ * this tab only, under an opaque key, so registry numbers never appear in the URL or browser history.
+ * After a reload the key is gone and staff search again.
+ */
+export function apiDirectory(): PatientDirectory {
+  const opened = new Map<string, Patient>();
+  let n = 0;
+  const key = () => `r${++n}${Math.random().toString(36).slice(2, 8)}`;
+  return {
+    sample: false,
+    async search(query) {
+      const r = await api<{ patient: PatientView | null }>('POST', '/api/patients/search', {
+        idType: query.type,
+        idNumber: query.value.trim(),
+      });
+      if (!r.patient) return { status: 'ok', patients: [] };
+      const patient = fromPatientView(r.patient, key());
+      opened.set(patient.id, patient);
+      return { status: 'ok', patients: [patient] };
+    },
+    get: (id) => Promise.resolve(opened.get(id)),
+    // TODO(DHA-SPEC): registration is not in the public docs read so far (OQ-CR-06).
+    register: () => Promise.resolve({ status: 'not-connected' }),
+    // TODO(phase-2): local records for unidentified arrivals need GWENA's own patient store.
+    registerUnidentified: () => Promise.resolve({ status: 'not-connected' }),
+  };
+}
+
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 
 /** In-memory directory over fictional patients, for design review and demos only. */
 export function sampleDirectory(seed: readonly Patient[], latencyMs = 350): PatientDirectory {
@@ -49,22 +115,11 @@ export function sampleDirectory(seed: readonly Patient[], latencyMs = 350): Pati
     sample: true,
     async search(query) {
       await delay(latencyMs);
-      if (query.by === 'identifier') {
-        const wanted = normalizeIdentifier(query.kind, query.value);
-        return {
-          status: 'ok',
-          patients: patients.filter((p) => p.identifiers[query.kind] === wanted),
-        };
-      }
-      const terms = fold(query.name).split(/\s+/).filter(Boolean);
-      const found = patients.filter((p) => {
-        const name = fold([p.givenName, p.otherNames, p.familyName].join(' '));
-        return (
-          terms.every((t) => name.includes(t)) &&
-          (!query.birthDate || p.birthDate === query.birthDate)
-        );
-      });
-      return { status: 'ok', patients: found };
+      // Sample patients carry Kenya Core identifiers; only types that map to one can match.
+      const kind = IG_KIND_FOR[query.type];
+      if (!kind) return { status: 'ok', patients: [] };
+      const wanted = normalizeIdentifier(kind, query.value);
+      return { status: 'ok', patients: patients.filter((p) => p.identifiers[kind] === wanted) };
     },
     async get(id) {
       await delay(latencyMs / 2);

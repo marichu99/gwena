@@ -37,6 +37,9 @@ services:
       # Dummy values: the mock accepts any credentials. Never put sandbox credentials here.
       AFYALINK_CLIENT_ID: local-mock
       AFYALINK_CLIENT_SECRET: local-mock
+      GWENA_TENANT_ID: 00000000-0000-4000-8000-000000000001 # DevSeed.TENANT
+      # Set GWENA_DEV_SEED_PASSWORD in your shell or .env to get the development staff accounts.
+      GWENA_DEV_SEED_PASSWORD: ${GWENA_DEV_SEED_PASSWORD:-}
     depends_on:
       postgres: { condition: service_healthy }
       mock-afyalink: { condition: service_started }
