@@ -1,0 +1,71 @@
+name: Build IG
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Pinned for reproducible builds; bump deliberately.
+  IG_PUBLISHER_VERSION: '3.0.5'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Official HL7 image with Java, Jekyll and Node, as used by the IG Publisher.
+    container: hl7fhir/ig-publisher-base:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure SUSHI is available
+        run: sushi --version || npm install -g fsh-sushi
+
+      - name: Download IG Publisher ${{ env.IG_PUBLISHER_VERSION }}
+        run: |
+          mkdir -p input-cache
+          curl -fsSL -o input-cache/publisher.jar \
+            "https://github.com/HL7/fhir-ig-publisher/releases/download/${IG_PUBLISHER_VERSION}/publisher.jar"
+
+      - name: Build IG
+        run: java -Xmx6g -jar input-cache/publisher.jar -ig .
+
+      - name: Upload package and QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: |
+            output/package.tgz
+            output/qa.html
+            output/qa.json
+          if-no-files-found: error
+
+      - name: Upload rendered site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: output/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+      - name: Create GitHub release with package.tgz
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" package.tgz qa.html \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Kenya Core IG $TAG" \
+            --notes "FHIR NPM package for Kenya Core $TAG (ke.fhir.core). Built by the HL7 IG Publisher ${IG_PUBLISHER_VERSION}. See qa.html for the QA report."
