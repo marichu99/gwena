@@ -20,11 +20,13 @@
   <modules>
     <module>packages/common</module>
     <module>packages/hie-core</module>
+    <module>packages/fhir-profiles</module>
     <module>apps/api</module>
   </modules>
 
   <properties>
     <java.version>21</java.version>
+    <hapi.version>9.0.0</hapi.version>
   </properties>
 
   <dependencyManagement>
@@ -38,6 +40,74 @@
         <groupId>com.trovanahub.gwena</groupId>
         <artifactId>hie-core</artifactId>
         <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.trovanahub.gwena</groupId>
+        <artifactId>fhir-profiles</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <!-- HAPI FHIR modules at one consistent version. Deliberately NOT importing hapi-fhir-bom: its
+           parent pins Spring Framework 7.0.x, which would override Spring Boot's managed Spring version. -->
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-base</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-structures-r4</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-structures-r5</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-validation</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-validation-resources-r4</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-caching-api</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-caching-caffeine</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ca.uhn.hapi.fhir</groupId>
+        <artifactId>hapi-fhir-converter</artifactId>
+        <version>${hapi.version}</version>
+      </dependency>
+      <!-- Converge transitive versions pulled in by HAPI FHIR (enforcer dependencyConvergence). -->
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>2.17.0</version>
+      </dependency>
+      <dependency>
+        <groupId>io.opentelemetry.instrumentation</groupId>
+        <artifactId>opentelemetry-instrumentation-annotations</artifactId>
+        <version>2.28.0</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>33.8.0-jre</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.errorprone</groupId>
+        <artifactId>error_prone_annotations</artifactId>
+        <version>2.50.0</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
