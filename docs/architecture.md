@@ -74,8 +74,12 @@ AfyaLink gateway.
 ### Dependency rules
 
 - `hie-core` must not depend on `apps/*`, Spring, JPA, servlets or any HTTP client library. Its
-  environment arrives through ports: `HttpTransport`, `TokenProvider`, `PatientDataDecryptor`,
-  `AuditSink`, `OutboxStore`, `RegistryCache`, plus `java.time.Clock` and the SLF4J API.
+  environment arrives through ports: `HttpTransport`, `JsonCodec`, `ClientCredentialsSource`,
+  `TokenProvider`, `PatientDataDecryptor`, `AuditSink`, `OutboxStore`, `RegistryCache`, plus
+  `java.time.Clock` and the SLF4J API.
+- Facility context: GWENA SaaS uses one service-account token and sends `X-Facility-Id` /
+  `X-Facility-Id-Type` on every AfyaLink call (`hie-core: afyalink.Facility`), taken from the
+  authenticated tenant, never from request input (`docs/dha/afyalink-public-api.md` §2).
 - `apps/web` never talks to AfyaLink. Every HIE call goes browser → GWENA API → `hie-core` → AfyaLink.
 - No module adds an endpoint, field, code system or error code without a source in `docs/dha/`.
   Unknowns are marked `TODO(DHA-SPEC)` and listed in `docs/open-questions.md`.

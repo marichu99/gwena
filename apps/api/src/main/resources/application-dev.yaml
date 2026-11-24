@@ -8,3 +8,7 @@ spring:
 gwena:
   afyalink:
     base-url: ${AFYALINK_BASE_URL:http://localhost:4010}
+    client:
+      # The local mock accepts any credentials. Real ones come only from your .env.
+      id: ${AFYALINK_CLIENT_ID:local-mock}
+      secret: ${AFYALINK_CLIENT_SECRET:local-mock}

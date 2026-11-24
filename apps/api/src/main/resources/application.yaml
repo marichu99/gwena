@@ -37,3 +37,7 @@ logging:
 gwena:
   afyalink:
     base-url: ${AFYALINK_BASE_URL}
+    client:
+      # From the environment only (local .env, or an encrypted environment / vault in deployments).
+      id: ${AFYALINK_CLIENT_ID:}
+      secret: ${AFYALINK_CLIENT_SECRET:}

@@ -178,7 +178,7 @@ Shared Health Record, Terminology Service, preauth / billing / claim-dispatch re
 4. **No encryption on Client Registry responses** is documented, although our design assumed
    AfyaLink-encrypted patient data and AfyaLink-issued decryption keys (OQ-CR-03).
 5. **Claims are JSON REST calls**, not FHIR bundles, in the documented scenarios. GWENA's design assumed
-   claim and preauth bundles validated against the Kenya eClaims FHIR IG (OQ-FHIR-05).
+   claim and preauth bundles validated against the Kenya eClaims FHIR IG (OQ-FHIR-06).
 6. **Patient search is by identifier only**, not by name, date of birth or phone as the DHA checklist
    item CR-01 describes (OQ-CR-01).
 7. All documented endpoints use a UAT host (`ilm-dev.dha.go.ke/uat-middleware`).

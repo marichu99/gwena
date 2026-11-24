@@ -1,0 +1,114 @@
+{
+  "source": "DHA HIE docs (hie-docs.dha.go.ke/registries/client-registry), published example, retrieved 2026-11-24. Placeholder values exactly as DHA publishes them; not a sandbox recording.",
+  "request": {
+    "method": "GET",
+    "path": "/patients",
+    "query": {
+      "identification_number": "33333333",
+      "identification_type": "National ID"
+    },
+    "headers": {
+      "x-facility-id-type": "fr-code"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "admission_number": "admission_number",
+      "admission_remand_number": "admission_remand_number",
+      "agent_id": "agent_id",
+      "building_house_no": "building_house_no",
+      "citizenship": "citizenship",
+      "city": "city",
+      "civil_status": "civil_status",
+      "country": "country",
+      "county": "county",
+      "date_of_birth": "date_of_birth",
+      "deceased_datetime": "deceased_datetime",
+      "dependants": [
+        {
+          "date_added": "date_added",
+          "relationship": "relationship",
+          "result": [
+            null
+          ],
+          "total": 0
+        }
+      ],
+      "disability_category": "disability_category",
+      "disability_cause": "disability_cause",
+      "disability_subcategory": "disability_subcategory",
+      "domestic_worker_type": "domestic_worker_type",
+      "employer_name": "employer_name",
+      "employer_pin": "employer_pin",
+      "employment_type": "employment_type",
+      "first_name": "first_name",
+      "gender": "gender",
+      "grade_level": "grade_level",
+      "gross_income": 0,
+      "gross_income_currency": "gross_income_currency",
+      "id": "id",
+      "id_serial": "id_serial",
+      "identification_number": "identification_number",
+      "identification_residence": "identification_residence",
+      "identification_type": "identification_type",
+      "is_agent": 0,
+      "kra_pin": "kra_pin",
+      "last_name": "last_name",
+      "latitude": "latitude",
+      "learning_institution_code": "learning_institution_code",
+      "learning_institution_name": "learning_institution_name",
+      "longitude": "longitude",
+      "meta": {
+        "creationTime": "creationTime",
+        "lastUpdated": "lastUpdated",
+        "source": "source",
+        "versionId": "versionId"
+      },
+      "middle_name": "middle_name",
+      "originSystem": {
+        "record_id": "record_id",
+        "system": "system"
+      },
+      "other_identifications": [
+        {
+          "identification_number": "identification_number",
+          "identification_type": "National ID"
+        }
+      ],
+      "phone": "phone",
+      "place_of_birth": "place_of_birth",
+      "postal_address": "postal_address",
+      "preferred_primary_care_network": "preferred_primary_care_network",
+      "province_state_country": "province_state_country",
+      "resourceType": "resourceType",
+      "sub_county": "sub_county",
+      "title": "title",
+      "unconfirmed_dependants": [
+        {
+          "agent": "agent",
+          "citizenship": "citizenship",
+          "county": "county",
+          "date_of_birth": "date_of_birth",
+          "email": "email",
+          "first_name": "first_name",
+          "gender": "gender",
+          "id": "id",
+          "identification_number": "identification_number",
+          "identification_type": "identification_type",
+          "last_name": "last_name",
+          "learning_institution_code": "learning_institution_code",
+          "learning_institution_name": "learning_institution_name",
+          "middle_name": "middle_name",
+          "phone": "phone",
+          "related_to": "related_to",
+          "relationship": "relationship",
+          "sub_county": "sub_county"
+        }
+      ],
+      "village_estate": "village_estate",
+      "ward": "ward",
+      "zip_code": "zip_code"
+    }
+  }
+}

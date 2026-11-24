@@ -1,0 +1,15 @@
+{
+  "source": "DHA HIE docs (hie-docs.dha.go.ke/auth/authentication), published example, retrieved 2026-11-24. Placeholder values exactly as DHA publishes them; not a sandbox recording.",
+  "request": {
+    "method": "POST",
+    "path": "/tenants/token"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "access_token": "access_token",
+      "expires_in": 0,
+      "token_type": "token_type"
+    }
+  }
+}
