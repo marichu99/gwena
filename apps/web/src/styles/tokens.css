@@ -1,0 +1,55 @@
+/* GWENA design tokens. Rationale and contrast figures: docs/design/README.md */
+:root {
+  /* Surfaces and text */
+  --ward: #f2f4f6;
+  --chart: #ffffff;
+  --ink: #17212b;
+  --slate: #525e6b;
+  --rule: #d3d9e0; /* decorative dividers only (1.4:1) */
+  --control-edge: #7a8592; /* input and button borders: 3.4:1 or more, WCAG 1.4.11 */
+
+  /* The one accent */
+  --accent: #1d4a8c;
+  --accent-strong: #163a6e;
+  --accent-wash: #e8eef7;
+
+  /* Status only, never decoration */
+  --ok: #22633a;
+  --ok-wash: #e6f1e9;
+  --warn: #77510a;
+  --warn-wash: #faefd5;
+  --bad: #a3282a;
+  --bad-wash: #fbe7e7;
+
+  /* Sidebar (ink frame) */
+  --frame: #17212b;
+  --frame-text: #c9d3de;
+  --frame-muted: #8e9ba9;
+  --frame-hover: #222e3b;
+
+  /* Type */
+  --font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --fs-meta: 0.8125rem; /* 13 */
+  --fs-row: 0.875rem; /* 14 */
+  --fs-body: 1rem; /* 16 */
+  --fs-h2: 1.1875rem; /* 19 */
+  --fs-h1: 1.5rem; /* 24 */
+
+  /* Shape: controls 6, panels 10, chips round. Nothing else. */
+  --r-control: 6px;
+  --r-panel: 10px;
+
+  /* 4px grid */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+
+  --target: 2.75rem; /* 44px minimum touch target */
+  --focus: 0 0 0 2px var(--chart), 0 0 0 4px var(--accent);
+  --sidebar-w: 15rem;
+}

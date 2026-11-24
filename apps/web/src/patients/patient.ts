@@ -1,0 +1,104 @@
+import {
+  IDENTIFIER_KINDS,
+  matchesFormat,
+  normalizeIdentifier,
+  type IdentifierKind,
+} from './identifiers';
+
+/** Administrative gender codes required by kenya-core-patient (gender 1..1). */
+export const SEXES = ['female', 'male', 'other', 'unknown'] as const;
+export type Sex = (typeof SEXES)[number];
+
+export interface Patient {
+  /** Opaque local id. Never an identifier, so URLs and history carry no PHI. */
+  readonly id: string;
+  readonly givenName: string;
+  readonly otherNames?: string;
+  readonly familyName: string;
+  readonly sex: Sex;
+  /** ISO date, YYYY-MM-DD. */
+  readonly birthDate: string;
+  readonly identifiers: Partial<Record<IdentifierKind, string>>;
+}
+
+export interface RegistrationDraft {
+  givenName: string;
+  otherNames: string;
+  familyName: string;
+  sex: Sex | '';
+  birthDate: string;
+  identifiers: Record<IdentifierKind, string>;
+}
+
+export type DraftField =
+  'givenName' | 'familyName' | 'sex' | 'birthDate' | 'identifiers' | IdentifierKind;
+export type ErrorCode = 'required' | 'invalidDate' | 'futureDate' | 'noIdentifier';
+
+export interface DraftCheck {
+  readonly errors: Partial<Record<DraftField, ErrorCode>>;
+  /** Identifier kinds whose value is not in the IG format. Warnings never block saving. */
+  readonly formatWarnings: readonly IdentifierKind[];
+}
+
+export const emptyDraft = (): RegistrationDraft => ({
+  givenName: '',
+  otherNames: '',
+  familyName: '',
+  sex: '',
+  birthDate: '',
+  identifiers: { shaNumber: '', nationalId: '', phone: '', householdNumber: '' },
+});
+
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Parses YYYY-MM-DD strictly (rejects 2026-02-30). */
+export function parseIsoDate(value: string): Date | undefined {
+  const m = ISO_DATE.exec(value);
+  if (!m) return undefined;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.toISOString().slice(0, 10) === value ? d : undefined;
+}
+
+/** Today as YYYY-MM-DD in the facility's local time. */
+export function todayIso(now = new Date()): string {
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 10);
+}
+
+export function checkDraft(draft: RegistrationDraft, today: string): DraftCheck {
+  const errors: Partial<Record<DraftField, ErrorCode>> = {};
+  if (!draft.givenName.trim()) errors.givenName = 'required';
+  if (!draft.familyName.trim()) errors.familyName = 'required';
+  if (!draft.sex) errors.sex = 'required';
+
+  if (!draft.birthDate) errors.birthDate = 'required';
+  else if (!parseIsoDate(draft.birthDate)) errors.birthDate = 'invalidDate';
+  else if (draft.birthDate > today) errors.birthDate = 'futureDate'; // valid-birth-date
+
+  const filled = IDENTIFIER_KINDS.filter((k) => draft.identifiers[k].trim() !== '');
+  if (filled.length === 0) errors.identifiers = 'noIdentifier'; // sha-patient-min-identifier
+
+  const formatWarnings = filled.filter(
+    (k) => !matchesFormat(k, normalizeIdentifier(k, draft.identifiers[k])),
+  );
+  return { errors, formatWarnings };
+}
+
+/** Age at `today` as whole years, or whole months under one year. */
+export function ageOf(
+  birthDate: string,
+  today: string,
+): { unit: 'years' | 'months'; count: number } {
+  const b = parseIsoDate(birthDate);
+  const t = parseIsoDate(today);
+  if (!b || !t) return { unit: 'years', count: 0 };
+  let months = (t.getUTCFullYear() - b.getUTCFullYear()) * 12 + (t.getUTCMonth() - b.getUTCMonth());
+  if (t.getUTCDate() < b.getUTCDate()) months -= 1;
+  months = Math.max(0, months);
+  return months < 12
+    ? { unit: 'months', count: months }
+    : { unit: 'years', count: Math.floor(months / 12) };
+}
+
+export const fullName = (p: Pick<Patient, 'givenName' | 'otherNames' | 'familyName'>): string =>
+  [p.givenName, p.otherNames, p.familyName].filter(Boolean).join(' ');
