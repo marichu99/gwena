@@ -2,7 +2,6 @@
 
 Hello, and thanks for maintaining the Kenya Core IG.
 
-
 **Problem:** implementers can't currently get a machine-readable package of this IG:
 
 - `https://fhir.dha.go.ke/core/package.tgz` returns 404 (the canonical is `https://fhir.dha.go.ke/core`)
