@@ -15,14 +15,13 @@
   "nav": {
     "find": "Tafuta mgonjwa",
     "register": "Sajili mgonjwa",
-    "eligibility": "Ustahiki",
-    "visits": "Ziara",
     "consultation": "Mashauriano",
     "orders": "Maagizo",
     "pharmacy": "Famasia",
     "billing": "Malipo",
     "claims": "Madai",
-    "reports": "Ripoti"
+    "reports": "Ripoti",
+    "emergency": "Mgonjwa wa dharura"
   },
   "common": {
     "language": "Lugha",
@@ -91,9 +90,6 @@
     "identifiers": "Vitambulisho",
     "notRecorded": "Haijarekodiwa",
     "formatWarning": "Muundo usiotarajiwa",
-    "coverage": "Bima na ustahiki",
-    "coverageBody": "Ustahiki haujaangaliwa. Ukaguzi utaanza kituo hiki kikiunganishwa na HIE.",
-    "checkEligibility": "Angalia ustahiki",
     "born": "Alizaliwa {{date}}",
     "band": "Mgonjwa aliye wazi",
     "close": "Funga mgonjwa"
@@ -130,5 +126,90 @@
     "title": "Ukurasa haukupatikana",
     "body": "Anwani hii hailingani na ukurasa wowote katika GWENA.",
     "back": "Nenda kwenye utafutaji wa wagonjwa"
+  },
+  "scheme": {
+    "status": {
+      "covered": "Analipiwa",
+      "notCovered": "Halipiwi",
+      "waiting": "Muda wa kusubiri"
+    }
+  },
+  "eligibility": {
+    "check": "Angalia ustahiki",
+    "checkAgain": "Angalia tena",
+    "checking": "Inaangalia bima ya SHA",
+    "eligible": "Anastahiki",
+    "notEligible": "Hastahiki",
+    "checkedAt": "Iliangaliwa saa {{time}}",
+    "scheme": "Mpango",
+    "status": "Hali",
+    "period": "Kipindi cha bima",
+    "periodRange": "{{from}} hadi {{to}}",
+    "waitingUntil": "Hadi {{date}}",
+    "noPeriod": "Haijatolewa",
+    "noSchemes": "Hakuna mpango wa bima uliorejeshwa.",
+    "reasons": "Sababu",
+    "nextTitle": "Cha kufanya",
+    "nextSteps": "Thibitisha kitambulisho cha mgonjwa kisha uangalie tena. Mgonjwa akiamini anapaswa kulipiwa, anahitaji kuwasiliana na SHA.",
+    "notConnectedTitle": "Ukaguzi wa ustahiki haupatikani bado",
+    "notConnectedBody": "Kituo hiki hakijaunganishwa na HIE, kwa hivyo bima haikuweza kuangaliwa.",
+    "failedTitle": "Ukaguzi haukukamilika",
+    "failedBody": "Jaribu tena. Ikiendelea kushindwa, mjulishe msimamizi wa mfumo.",
+    "unidentifiedBody": "Ustahiki hauwezi kuangaliwa hadi mgonjwa atambulike. GWENA haichelewishi huduma ya dharura kwa sababu ya ukaguzi wa ustahiki.",
+    "intro": "Huangalia bima ya SHA ya mgonjwa kupitia HIE."
+  },
+  "visit": {
+    "title": "Anzisha ziara",
+    "intro": "Angalia bima ya mgonjwa, kisha urekodi jinsi anavyohudumiwa.",
+    "eligibilityStep": "Bima ya SHA",
+    "detailsStep": "Maelezo ya ziara",
+    "careSetting": "Aina ya huduma",
+    "outpatient": "Wagonjwa wa nje",
+    "inpatient": "Wagonjwa waliolazwa",
+    "emergency": "Huduma ya dharura",
+    "emergencyHint": "Mgonjwa anahitaji huduma sasa. Bima kamwe si sababu ya kuichelewesha.",
+    "reason": "Sababu ya ziara",
+    "reasonHint": "Kwa maneno ya mgonjwa, kwa mfano \"homa kwa siku tatu\"",
+    "acknowledge": "Nimemweleza mgonjwa kwamba bima ya SHA haijathibitishwa kwa ziara hii",
+    "acknowledgeRequired": "Thibitisha kwamba umemweleza mgonjwa kabla ya kuanzisha ziara",
+    "submit": "Anzisha ziara",
+    "starting": "Inaanzisha ziara",
+    "startedTitle": "Ziara imeanzishwa",
+    "startedBody": "Ziara ya {{setting}} {{reference}}, ilianza saa {{time}}.",
+    "backToPatient": "Rudi kwenye muhtasari wa mgonjwa",
+    "alreadyOpenTitle": "Mgonjwa huyu tayari ana ziara iliyo wazi",
+    "alreadyOpenBody": "Ziara {{reference}} ilianza saa {{time}}. Ikamilishe au uifunge kabla ya kuanzisha nyingine.",
+    "notConnectedTitle": "Ziara haziwezi kuhifadhiwa bado",
+    "notConnectedBody": "GWENA hii haiwezi kurekodi ziara bado. Andika kufika kwa mgonjwa kwenye karatasi na uiweke baadaye.",
+    "section": "Ziara",
+    "none": "Hakuna ziara iliyo wazi.",
+    "start": "Anzisha ziara",
+    "open": "Ziara ya {{setting}} iko wazi",
+    "emergencyChip": "Dharura",
+    "reference": "Nambari ya ziara",
+    "startedAt": "Ilianza",
+    "emergencySetting": "{{setting}} (dharura)"
+  },
+  "emergency": {
+    "title": "Mgonjwa wa dharura",
+    "intro": "Kwa mgonjwa anayehitaji huduma sasa na asiyeweza kutambuliwa bado. Anzisha ziara kwanza na umtambue baadaye.",
+    "knownLink": "Unamjua mgonjwa? Mtafute kwanza.",
+    "about": "Unachoweza kueleza",
+    "approxAge": "Umri wa kukadiria kwa miaka",
+    "approxAgeHint": "Makadirio yako bora",
+    "ageInvalid": "Weka nambari kamili kutoka 0 hadi 120",
+    "sexRequired": "Chagua jinsia ya mgonjwa, au Haijulikani",
+    "description": "Maelezo",
+    "descriptionHint": "Chochote kitakachosaidia kumtambua baadaye: mavazi, alipopatikana, aliyemleta",
+    "submit": "Anzisha ziara ya dharura",
+    "starting": "Inaanzisha",
+    "findLink": "Ni dharura na mgonjwa hawezi kutambuliwa? Anzisha ziara ya dharura."
+  },
+  "unidentified": {
+    "name": "Mgonjwa asiyetambulika",
+    "reference": "Nambari ya muda",
+    "title": "Utambulisho haujathibitishwa",
+    "body": "Hii ni rekodi ya muda ya mgonjwa wa dharura. Kuiunganisha na rekodi ya sajili ya mgonjwa hakupatikani bado.",
+    "approxAge": "Takriban miaka {{count}}"
   }
 }

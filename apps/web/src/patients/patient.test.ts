@@ -63,3 +63,20 @@ describe('dates and age', () => {
     expect(todayIso(new Date(2026, 10, 24, 23, 30))).toBe('2026-11-24');
   });
 });
+
+describe('unidentified emergency arrivals', () => {
+  it('needs a sex (unknown is allowed) and a sensible approximate age if given', async () => {
+    const { checkUnidentified } = await import('./patient');
+    expect(checkUnidentified({ sex: '', approxAge: '', description: '' })).toEqual({
+      sex: 'sexRequired',
+    });
+    expect(checkUnidentified({ sex: 'unknown', approxAge: '', description: '' })).toEqual({});
+    expect(checkUnidentified({ sex: 'male', approxAge: '35', description: '' })).toEqual({});
+    expect(checkUnidentified({ sex: 'male', approxAge: '130', description: '' })).toEqual({
+      approxAge: 'ageInvalid',
+    });
+    expect(checkUnidentified({ sex: 'male', approxAge: 'about 30', description: '' })).toEqual({
+      approxAge: 'ageInvalid',
+    });
+  });
+});

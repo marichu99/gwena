@@ -152,6 +152,9 @@ export function FindPatient() {
           <Trans i18nKey="find.shortcut" components={{ kbd: <kbd /> }} />
         </p>
       </form>
+      <p className="search__emergency">
+        <a href={href.emergency}>{t('emergency.findLink')}</a>
+      </p>
 
       <section className="results" aria-live="polite" aria-busy={state.phase === 'loading'}>
         <Results state={state} />

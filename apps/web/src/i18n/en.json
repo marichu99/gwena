@@ -15,14 +15,13 @@
   "nav": {
     "find": "Find a patient",
     "register": "Register a patient",
-    "eligibility": "Eligibility",
-    "visits": "Visits",
     "consultation": "Consultation",
     "orders": "Orders",
     "pharmacy": "Pharmacy",
     "billing": "Billing",
     "claims": "Claims",
-    "reports": "Reports"
+    "reports": "Reports",
+    "emergency": "Emergency arrival"
   },
   "common": {
     "language": "Language",
@@ -91,9 +90,6 @@
     "identifiers": "Identifiers",
     "notRecorded": "Not recorded",
     "formatWarning": "Unexpected format",
-    "coverage": "Cover and eligibility",
-    "coverageBody": "Eligibility hasn't been checked. Checks start once this facility is connected to the HIE.",
-    "checkEligibility": "Check eligibility",
     "born": "Born {{date}}",
     "band": "Open patient",
     "close": "Close patient"
@@ -130,5 +126,90 @@
     "title": "Page not found",
     "body": "This address doesn't match a page in GWENA.",
     "back": "Go to patient search"
+  },
+  "scheme": {
+    "status": {
+      "covered": "Covered",
+      "notCovered": "Not covered",
+      "waiting": "Waiting period"
+    }
+  },
+  "eligibility": {
+    "check": "Check eligibility",
+    "checkAgain": "Check again",
+    "checking": "Checking SHA cover",
+    "eligible": "Eligible",
+    "notEligible": "Not eligible",
+    "checkedAt": "Checked at {{time}}",
+    "scheme": "Scheme",
+    "status": "Status",
+    "period": "Cover period",
+    "periodRange": "{{from}} to {{to}}",
+    "waitingUntil": "Until {{date}}",
+    "noPeriod": "Not given",
+    "noSchemes": "No scheme cover was returned.",
+    "reasons": "Why",
+    "nextTitle": "What to do",
+    "nextSteps": "Confirm the patient's ID and check again. If the patient believes they should be covered, they need to take it up with SHA.",
+    "notConnectedTitle": "Eligibility checks aren't available yet",
+    "notConnectedBody": "This facility isn't connected to the HIE, so cover could not be checked.",
+    "failedTitle": "The check didn't complete",
+    "failedBody": "Try again. If it keeps failing, tell your system administrator.",
+    "unidentifiedBody": "Eligibility can't be checked until the patient is identified. GWENA never holds back emergency care for an eligibility check.",
+    "intro": "Checks the patient's SHA cover with the HIE."
+  },
+  "visit": {
+    "title": "Start a visit",
+    "intro": "Check the patient's cover, then record how they are being seen.",
+    "eligibilityStep": "SHA cover",
+    "detailsStep": "Visit details",
+    "careSetting": "Care setting",
+    "outpatient": "Outpatient",
+    "inpatient": "Inpatient",
+    "emergency": "Emergency care",
+    "emergencyHint": "The patient needs care now. Cover is never a reason to delay it.",
+    "reason": "Reason for visit",
+    "reasonHint": "In the patient's words, for example \"fever for three days\"",
+    "acknowledge": "I have told the patient that SHA cover isn't confirmed for this visit",
+    "acknowledgeRequired": "Confirm you have told the patient before starting the visit",
+    "submit": "Start visit",
+    "starting": "Starting visit",
+    "startedTitle": "Visit started",
+    "startedBody": "{{setting}} visit {{reference}}, started at {{time}}.",
+    "backToPatient": "Back to patient summary",
+    "alreadyOpenTitle": "This patient already has an open visit",
+    "alreadyOpenBody": "Visit {{reference}} was started at {{time}}. Finish or close it before starting another.",
+    "notConnectedTitle": "Visits can't be saved yet",
+    "notConnectedBody": "This GWENA installation can't record visits yet. Note the arrival on paper and enter it later.",
+    "section": "Visit",
+    "none": "No open visit.",
+    "start": "Start a visit",
+    "open": "{{setting}} visit open",
+    "emergencyChip": "Emergency",
+    "reference": "Visit number",
+    "startedAt": "Started",
+    "emergencySetting": "{{setting}} (emergency)"
+  },
+  "emergency": {
+    "title": "Emergency arrival",
+    "intro": "For a patient who needs care now and can't be identified yet. Start the visit first and identify them later.",
+    "knownLink": "Know who the patient is? Find them first.",
+    "about": "What you can tell",
+    "approxAge": "Approximate age in years",
+    "approxAgeHint": "Your best estimate",
+    "ageInvalid": "Enter a whole number from 0 to 120",
+    "sexRequired": "Choose the patient's sex, or Unknown",
+    "description": "Description",
+    "descriptionHint": "Anything that will help identify them later: clothing, where they were found, who brought them",
+    "submit": "Start emergency visit",
+    "starting": "Starting",
+    "findLink": "Emergency and the patient can't be identified? Start an emergency visit."
+  },
+  "unidentified": {
+    "name": "Unidentified patient",
+    "reference": "Temporary reference",
+    "title": "Identity not confirmed",
+    "body": "This is a temporary record for an emergency arrival. Linking it to the patient's registry record isn't available yet.",
+    "approxAge": "About {{count}} years"
   }
 }

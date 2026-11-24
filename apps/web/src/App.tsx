@@ -6,11 +6,14 @@ import type { PatientDirectory } from './patients/directory';
 import { FindPatient } from './patients/FindPatient';
 import { PatientSummary } from './patients/PatientSummary';
 import { RegisterPatient } from './patients/RegisterPatient';
+import type { CareService } from './visits/care';
+import { EmergencyArrival } from './visits/EmergencyArrival';
+import { StartVisit } from './visits/StartVisit';
 import { Notice } from './ui/Notice';
 
-export function App({ directory }: { directory: PatientDirectory }) {
+export function App({ directory, care }: { directory: PatientDirectory; care: CareService }) {
   return (
-    <AppProvider directory={directory}>
+    <AppProvider directory={directory} care={care}>
       <Screens />
     </AppProvider>
   );
@@ -23,6 +26,8 @@ function Screens() {
       {route.name === 'find' && <FindPatient />}
       {route.name === 'register' && <RegisterPatient />}
       {route.name === 'patient' && <PatientSummary key={route.id} id={route.id} />}
+      {route.name === 'startVisit' && <StartVisit key={route.id} id={route.id} />}
+      {route.name === 'emergency' && <EmergencyArrival />}
       {route.name === 'notFound' && <NotFound />}
     </Shell>
   );

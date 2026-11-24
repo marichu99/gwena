@@ -339,6 +339,12 @@ kbd {
   box-shadow: none;
 }
 
+/* Keep focused fields clear of the sticky identity band (WCAG 2.4.11). */
+.page :is(input, textarea, button, a, [tabindex]) {
+  scroll-margin-top: 7rem;
+  scroll-margin-bottom: var(--s6);
+}
+
 .page__header {
   margin-bottom: var(--s6);
 }
@@ -1098,6 +1104,230 @@ kbd {
   margin-top: var(--s1);
 }
 
+/* ---------- Eligibility and visits ---------- */
+
+.chip--bad {
+  border-color: var(--bad);
+  background: var(--bad-tint);
+  color: var(--accent-text);
+}
+
+.band__name .chip {
+  margin-left: var(--s2);
+  vertical-align: 0.2em;
+}
+
+.page__title--icon {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.page__title--icon svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}
+
+.visit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  max-width: 60rem;
+}
+
+.visit .page__header {
+  margin-bottom: 0;
+}
+
+.summary__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+}
+
+.summary__row .section__text {
+  margin-bottom: 0;
+}
+
+.search__emergency {
+  margin-top: var(--s4);
+  font-size: var(--fs-ui);
+}
+
+.cover__start .section__text {
+  margin-bottom: var(--s3);
+}
+
+.cover__checking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s5);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-panel);
+  background: var(--card);
+  color: var(--slate);
+  font-size: var(--fs-ui);
+}
+
+.cover__result {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-panel);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.cover__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) var(--s3) var(--s3) var(--s5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.cover__time {
+  color: var(--slate);
+  font-size: var(--fs-meta);
+}
+
+.cover__recheck {
+  margin-left: auto;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+}
+
+.verdict svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.verdict--ok {
+  color: var(--ok);
+}
+
+.verdict--bad {
+  color: var(--accent-text);
+}
+
+.cover__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-ui);
+}
+
+.cover__table th,
+.cover__table td {
+  padding: var(--s3) var(--s5);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.cover__table thead th {
+  padding-bottom: var(--s1);
+}
+
+.cover__table tbody tr {
+  border-top: 1px solid var(--rule);
+}
+
+.cover__table tbody th {
+  font-weight: 500;
+}
+
+.cover__result > .section__text {
+  padding: var(--s4) var(--s5) 0;
+}
+
+.cover__why {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s4) var(--s5) var(--s5);
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-ui);
+}
+
+.cover__why h3 {
+  margin: var(--s2) 0 0;
+}
+
+.cover__why h3:first-child {
+  margin-top: 0;
+}
+
+.cover__why ul {
+  padding-left: 1.125rem;
+  list-style: disc;
+}
+
+.cover__why p {
+  max-width: 62ch;
+}
+
+.notice--success {
+  border-color: rgb(47 93 58 / 0.4);
+  background: var(--ok-tint);
+}
+
+.notice--success .notice__icon {
+  color: var(--ok);
+}
+
+.notice--success .notice__text {
+  color: var(--ink);
+}
+
+.input--area {
+  min-height: 5rem;
+  padding: var(--s2) var(--s3);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--ink);
+}
+
+.check input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.check__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.check[data-state='error'] {
+  padding: var(--s3);
+  border: 1px solid var(--bad);
+  border-radius: var(--r-control);
+  box-shadow: inset 3px 0 0 var(--bad);
+}
+
 /* ---------- Tablet and phone ---------- */
 
 @media (max-width: 56.25rem) {
@@ -1160,6 +1390,11 @@ kbd {
 
   .page {
     padding: var(--s5) var(--s4) var(--s7);
+  }
+
+  .cover__table th,
+  .cover__table td {
+    padding-inline: var(--s3);
   }
 
   .search__row,
