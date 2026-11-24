@@ -1,0 +1,16 @@
+{
+  "app": { "title": "GWENA HMIS", "vendor": "na Trovana Hub" },
+  "nav": {
+    "registration": "Usajili",
+    "eligibility": "Ustahiki",
+    "visits": "Ziara",
+    "consultation": "Mashauriano",
+    "orders": "Maagizo",
+    "pharmacy": "Famasia",
+    "billing": "Malipo",
+    "claims": "Madai",
+    "reports": "Ripoti",
+    "hieStatus": "Hali ya HIE"
+  },
+  "common": { "language": "Lugha", "comingSoon": "Itapatikana katika awamu ijayo" }
+}
