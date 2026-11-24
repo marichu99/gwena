@@ -1,5 +1,5 @@
 import { MagnifyingGlass } from '@phosphor-icons/react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useApp } from '../app/context';
 import { href } from '../app/router';
@@ -224,10 +224,10 @@ function ResultList({ patients }: { patients: readonly Patient[] }) {
       <h2 className="results__count">{t('find.results', { count: patients.length })}</h2>
       <p className="results__hint">{t('find.resultsHint')}</p>
       <ul className="results__list">
-        {patients.map((p) => {
+        {patients.map((p, i) => {
           const age = ageOf(p.birthDate, today);
           return (
-            <li key={p.id}>
+            <li key={p.id} style={{ '--i': i } as CSSProperties}>
               <a className="result" href={href.patient(p.id)}>
                 <span className="result__who">
                   <span className="result__name">{fullName(p)}</span>
@@ -242,7 +242,7 @@ function ResultList({ patients }: { patients: readonly Patient[] }) {
                 <span className="result__ids">
                   {IDENTIFIER_KINDS.filter((k) => p.identifiers[k]).map((k) => (
                     <span key={k} className="result__id">
-                      <span className="result__id-label">{t(`identifier.${k}`)}</span>
+                      <span className="label">{t(`identifier.${k}`)}</span>
                       <span className="mono">{p.identifiers[k]}</span>
                     </span>
                   ))}

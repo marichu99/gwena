@@ -1,7 +1,10 @@
-import '@fontsource/atkinson-hyperlegible-next/latin-400.css';
-import '@fontsource/atkinson-hyperlegible-next/latin-600.css';
-import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
-import '@fontsource/atkinson-hyperlegible-mono/latin-400.css';
+import '@fontsource/fraunces/latin-500.css';
+import '@fontsource/fraunces/latin-600.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import { IconContext } from '@phosphor-icons/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -27,7 +30,7 @@ async function chooseDirectory(): Promise<PatientDirectory> {
 void chooseDirectory().then((directory) => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <IconContext.Provider value={{ size: 20, weight: 'regular' }}>
+      <IconContext.Provider value={{ size: 18, weight: 'regular' }}>
         <App directory={directory} />
       </IconContext.Provider>
     </StrictMode>,

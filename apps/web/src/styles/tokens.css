@@ -1,55 +1,66 @@
-/* GWENA design tokens. Rationale and contrast figures: docs/design/README.md */
+/*
+ * GWENA design tokens, on the Aplaya palette (warm paper, ink, terracotta) with the WCAG AA
+ * adjustments noted below. Rationale and contrast figures: docs/design/README.md
+ */
 :root {
-  /* Surfaces and text */
-  --ward: #f2f4f6;
-  --chart: #ffffff;
-  --ink: #17212b;
-  --slate: #525e6b;
-  --rule: #d3d9e0; /* decorative dividers only (1.4:1) */
-  --control-edge: #7a8592; /* input and button borders: 3.4:1 or more, WCAG 1.4.11 */
+  /* Surfaces and text (Aplaya) */
+  --paper: #f6f3ec; /* app background */
+  --card: #fbf9f4; /* panels, inputs, the identity band */
+  --muted: #e7e2d6; /* hover and quiet fills */
+  --ink: #15181a; /* text and primary buttons (16.1:1 on paper) */
+  --ink-hover: #2b2f32;
+  --slate: #5c5750; /* secondary text (6.5:1 on paper) */
+  --rule: #d9d3c3; /* decorative dividers only (1.4:1) */
+  --control-edge: #8c8576; /* input and control borders, 3.4:1+ (WCAG 1.4.11); Aplaya's #d9d3c3 is too faint */
 
-  /* The one accent */
-  --accent: #1d4a8c;
-  --accent-strong: #163a6e;
-  --accent-wash: #e8eef7;
+  /* The accent: terracotta (Aplaya), for where you are and what to look at */
+  --accent: #b5472b;
+  --accent-text: #93371f; /* terracotta text on its own tint: 5.7:1 (Aplaya's #b5472b is 4.25:1) */
+  --accent-tint: #f3e6dd; /* accent at ~10% on paper */
 
-  /* Status only, never decoration */
-  --ok: #22633a;
-  --ok-wash: #e6f1e9;
-  --warn: #77510a;
-  --warn-wash: #faefd5;
-  --bad: #a3282a;
-  --bad-wash: #fbe7e7;
+  /* Status */
+  --ok: #2f5d3a;
+  --ok-tint: #e5e7dc;
+  --warn: #7a5512; /* Aplaya's #b8862b darkened for text and icons (2.7:1 -> 5.5:1) */
+  --warn-edge: #b8862b;
+  --warn-tint: #f4ecd9;
+  --bad: #b5472b; /* Aplaya uses the accent for errors; GWENA adds an icon and text to every error */
+  --bad-tint: #f3e6dd;
 
-  /* Sidebar (ink frame) */
-  --frame: #17212b;
-  --frame-text: #c9d3de;
-  --frame-muted: #8e9ba9;
-  --frame-hover: #222e3b;
-
-  /* Type */
-  --font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
-  --mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  /* Type (Aplaya), self-hosted */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --fs-label: 0.75rem; /* 12, mono labels */
   --fs-meta: 0.8125rem; /* 13 */
-  --fs-row: 0.875rem; /* 14 */
-  --fs-body: 1rem; /* 16 */
-  --fs-h2: 1.1875rem; /* 19 */
-  --fs-h1: 1.5rem; /* 24 */
+  --fs-ui: 0.875rem; /* 14, Aplaya text-sm */
+  --fs-body: 0.9375rem; /* 15 */
+  --fs-h2: 1.125rem; /* 18 */
+  --fs-h1: 1.625rem; /* 26 */
 
-  /* Shape: controls 6, panels 10, chips round. Nothing else. */
-  --r-control: 6px;
-  --r-panel: 10px;
+  /* Shape (Aplaya): controls 2px, panels 4px */
+  --r-control: 2px;
+  --r-panel: 4px;
 
   /* 4px grid */
   --s1: 0.25rem;
   --s2: 0.5rem;
   --s3: 0.75rem;
   --s4: 1rem;
-  --s5: 1.5rem;
+  --s5: 1.25rem;
   --s6: 2rem;
   --s7: 3rem;
 
-  --target: 2.75rem; /* 44px minimum touch target */
-  --focus: 0 0 0 2px var(--chart), 0 0 0 4px var(--accent);
-  --sidebar-w: 15rem;
+  --control-h: 2.5rem; /* 40px, Aplaya h-10; 44px on touch screens, below */
+  --focus: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  --sidebar-w: 14rem;
+
+  /* Motion (Aplaya): ease-out, 0.2 to 0.4s, small travel */
+  --ease: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-h: 2.75rem; /* tablets: 44px touch targets */
+  }
 }

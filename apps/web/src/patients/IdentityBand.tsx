@@ -28,7 +28,7 @@ export function IdentityBand({ patient }: { patient: Patient }) {
       <dl className="band__ids">
         {IDENTIFIER_KINDS.filter((k) => patient.identifiers[k]).map((kind) => (
           <div key={kind}>
-            <dt>{t(`identifier.${kind}`)}</dt>
+            <dt className="label">{t(`identifier.${kind}`)}</dt>
             <dd className="mono">{patient.identifiers[kind]}</dd>
           </div>
         ))}
