@@ -1,0 +1,26 @@
+name: gwena
+# Local development infrastructure only. Ports bind to localhost; credentials are dev-only.
+# Production/on-prem deployment is documented separately (Phase 5).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: gwena
+      POSTGRES_PASSWORD: gwena_dev_only
+      POSTGRES_DB: gwena
+    ports: ['127.0.0.1:55432:5432']
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gwena']
+      interval: 5s
+      retries: 10
+
+  mock-afyalink:
+    image: node:22-alpine
+    working_dir: /app
+    command: ['node', 'server.mjs']
+    volumes: ['./tools/mock-afyalink:/app:ro,z']
+    ports: ['127.0.0.1:4010:4010']
+
+volumes:
+  pgdata:

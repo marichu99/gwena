@@ -1,0 +1,10 @@
+# Local development defaults matching docker-compose.yml. Never used in production.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:55432/gwena}
+    username: ${DB_USER:gwena}
+    password: ${DB_PASSWORD:gwena_dev_only}
+
+gwena:
+  afyalink:
+    base-url: ${AFYALINK_BASE_URL:http://localhost:4010}
