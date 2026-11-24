@@ -1,0 +1,33 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+
+# Maven / IDE
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Market research: raw data and workbooks stay local
+research/market-gap/data/
+research/market-gap/*.xlsx
+research/market-gap/*.csv
+
+# DHA material under NDA / credentials — never commit
+docs/dha/private/
+*.pem
+*.key
+*.p12
+
+# Claude Code local settings (per-developer)
+.claude/settings.local.json

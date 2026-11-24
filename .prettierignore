@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist
+coverage
+target
+research
+tools/mock-afyalink/recordings
+*.java
+*.sql
+*.xml
