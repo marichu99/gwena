@@ -17,8 +17,15 @@ Exchange Component, e-Health Applications), and the Data Protection Act 2019.
 
 - OAuth 2.0 client credentials are held in the vault/KMS, never in code, images, `.env` files in
   production, or logs.
-- Access tokens are cached until shortly before expiry and invalidated on 401.
-- _Pending:_ grant type and scopes (OQ-AUTH-01..04).
+- Tokens come from `POST /tenants/token` with `client_id` and `client_secret` (DHA public docs). They are
+  cached in memory until 30 s before expiry (5 min when AfyaLink gives no positive `expires_in`) and
+  invalidated on a 401, after which the call is retried once with a new token (`AfyaLinkTokenProvider`).
+- Credentials reach GWENA only as `AFYALINK_CLIENT_ID` / `AFYALINK_CLIENT_SECRET` environment variables:
+  the gitignored `.env` locally, an encrypted environment or vault injection in deployments. Neither the
+  credentials record nor the properties record prints them, the log redactor masks `*secret*` and
+  `*token*` keys, and error messages never include them.
+- _Pending:_ grant type, request encoding, refresh and revocation (OQ-AUTH-01, OQ-AUTH-03, OQ-AUTH-05);
+  mTLS or IP allowlisting (OQ-AUTH-04).
 
 ## 3. Encryption at rest and key management (SEC-03)
 

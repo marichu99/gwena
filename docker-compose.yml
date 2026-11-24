@@ -34,6 +34,9 @@ services:
       DB_USER: gwena
       DB_PASSWORD: gwena_dev_only
       AFYALINK_BASE_URL: http://mock-afyalink:4010
+      # Dummy values: the mock accepts any credentials. Never put sandbox credentials here.
+      AFYALINK_CLIENT_ID: local-mock
+      AFYALINK_CLIENT_SECRET: local-mock
     depends_on:
       postgres: { condition: service_healthy }
       mock-afyalink: { condition: service_started }

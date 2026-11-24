@@ -6,7 +6,8 @@
  *
  * Recording format (recordings/*.json):
  *   { "source": "where this came from (sandbox date / doc section)",
- *     "request":  { "method": "GET", "path": "/exact/path", "query": { "optional": "match" } },
+ *     "request":  { "method": "GET", "path": "/exact/path", "query": { "optional": "match" },
+ *                   "headers": { "optional-lowercase-name": "must match" } },
  *     "response": { "status": 200, "headers": {}, "body": {...} } }
  *
  * Recordings must be scrubbed of real patient data before commit.
@@ -25,10 +26,16 @@ function loadRecordings() {
     .map((f) => ({ file: f, ...JSON.parse(readFileSync(join(dir, f), 'utf8')) }));
 }
 
-function matches(rec, method, url) {
+function matches(rec, method, url, headers) {
   if (rec.request.method.toUpperCase() !== method) return false;
   if (rec.request.path !== url.pathname) return false;
-  return Object.entries(rec.request.query ?? {}).every(([k, v]) => url.searchParams.get(k) === v);
+  const queryOk = Object.entries(rec.request.query ?? {}).every(
+    ([k, v]) => url.searchParams.get(k) === v,
+  );
+  return (
+    queryOk &&
+    Object.entries(rec.request.headers ?? {}).every(([k, v]) => headers[k.toLowerCase()] === v)
+  );
 }
 
 createServer((req, res) => {
@@ -37,7 +44,7 @@ createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'application/json' }).end('{"status":"ok"}');
     return;
   }
-  const rec = loadRecordings().find((r) => matches(r, req.method ?? 'GET', url));
+  const rec = loadRecordings().find((r) => matches(r, req.method ?? 'GET', url, req.headers));
   if (!rec) {
     res.writeHead(501, { 'content-type': 'application/json' }).end(
       JSON.stringify({

@@ -1,0 +1,63 @@
+{
+  "source": "DHA HIE docs (hie-docs.dha.go.ke/eclaims/eligibility), published example, retrieved 2026-11-24. Placeholder values exactly as DHA publishes them; not a sandbox recording.",
+  "request": {
+    "method": "GET",
+    "path": "/patients/eligibility",
+    "query": {
+      "identification_number": "33333333",
+      "identification_type": "ClientRegistry ID"
+    },
+    "headers": {
+      "x-facility-id-type": "fr-code"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "age": 0,
+      "dateOfBirth": "dateOfBirth",
+      "facilityBiometricsEnforced": true,
+      "fullName": "fullName",
+      "gender": "gender",
+      "isAlive": true,
+      "memberCrNumber": "memberCrNumber",
+      "requestIdNumber": "requestIdNumber",
+      "requestIdType": 0,
+      "schemes": [
+        {
+          "coverage": {
+            "endDate": "endDate",
+            "message": "message",
+            "possibleSolution": "possibleSolution",
+            "reason": "reason",
+            "startDate": "startDate",
+            "status": "status"
+          },
+          "memberType": "memberType",
+          "policy": {
+            "endDate": "endDate",
+            "number": "number",
+            "startDate": "startDate"
+          },
+          "principalContributor": {
+            "crNumber": "crNumber",
+            "employerDetails": {
+              "jobGroup": "jobGroup",
+              "name": "name"
+            },
+            "employmentType": "employmentType",
+            "idNumber": "idNumber",
+            "idType": "idType",
+            "name": "name",
+            "relationship": "relationship"
+          },
+          "schemeId": 0,
+          "schemeName": "schemeName"
+        }
+      ],
+      "statusCode": "statusCode",
+      "statusDesc": "statusDesc",
+      "whitelistedForOTP": false
+    }
+  }
+}
